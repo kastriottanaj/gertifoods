@@ -712,7 +712,10 @@
 .about-showcase { max-width: none; margin: 0; background: #fff; color: #171717; }
 .about-hero { position: relative; height: 340px; overflow: hidden; color: #fff; }
 .about-hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.about-hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,8,8,.96), rgba(7,8,8,.77) 37%, rgba(7,8,8,.05) 73%); }
+/* The photo is the light cream tortilla shot since 2026-11-29 (bread rolls
+   before), so the shade stays dark as far as the heading reaches, as on
+   /products, and still leaves the right third of the photo bright. */
+.about-hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,9,9,.95) 0%, rgba(7,9,9,.85) 40%, rgba(7,9,9,.6) 68%, rgba(7,9,9,.1) 100%); }
 .about-hero-content { position: relative; width: min(1200px, calc(100% - 40px)); margin: auto; padding-top: 32px; }
 .about-hero h1 { margin: 0; color: #fff; font-size: 2.45rem; line-height: 1.07; letter-spacing: -.7px; }
 .about-hero h1 strong { color: #df1828; }
