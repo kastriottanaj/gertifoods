@@ -2,7 +2,7 @@
 
 > B2B factory in Prizren, Kosovo supplying bakeries, hotels, restaurants, supermarkets, catering and distributors with ISO 22000 certified fresh tortillas and unbaked frozen byrek (pies), which bakes fresh in 30 to 35 minutes.
 
-Gerti Foods is a wholesale producer of fresh tortillas and unbaked frozen byrek, based in Prizren, Kosovo and founded by three partners from the Hasi region. The byrek arrives frozen and bakes on-site in 30 to 35 minutes, so a buyer serves oven-fresh product with the same quality on every shift and no in-house baker. The factory combines that heritage with automated European production lines and is certified to ISO 22000. The company sells B2B only (no consumer retail) and ships across Kosovo, Albania, Hungary, Croatia, Slovakia, Germany, France and the United Kingdom.
+Gerti Foods is a wholesale producer of fresh tortillas and unbaked frozen byrek, based in Prizren, Kosovo and founded by three partners from the Hasi region. The byrek arrives frozen and bakes on-site in 30 to 35 minutes, so a buyer serves oven-fresh product with the same quality on every shift and no in-house baker. The factory combines that heritage with automated European production lines and is certified to ISO 22000. The company sells B2B only (no consumer retail) and ships tortillas to Kosovo, Albania, Hungary, Croatia, Slovakia, Germany, France and the United Kingdom; byrek is supplied in Kosovo and Albania only.
 
 ## Products
 
@@ -36,19 +36,19 @@ One landing page per buyer type and city for the Albanian-speaking markets (Koso
 
 - [Home](https://gertifoods.com/): company overview and lead capture.
 - [About](https://gertifoods.com/about): company story, Hasi heritage and ISO 22000 certification.
-- [Areas served](https://gertifoods.com/areas): overview of the six markets and how cross-border supply works.
+- [Areas served](https://gertifoods.com/areas): overview of the eight markets and how supply beyond Prizren works.
 - [Imprint](https://gertifoods.com/imprint): legal and company details.
 
 ## Areas Served
 
 - [Kosovo](https://gertifoods.com/areas/kosovo): home market. Delivered on the company's own truck within 24–48 hours of order confirmation, on request rather than a fixed schedule; minimum order one pallet.
 - [Albania](https://gertifoods.com/areas/albania): delivered on the company's own truck within a week of order confirmation, on request rather than a fixed schedule.
-- [Hungary](https://gertifoods.com/areas/hungary)
-- [Croatia](https://gertifoods.com/areas/croatia)
-- [Slovakia](https://gertifoods.com/areas/slovakia)
-- [Germany](https://gertifoods.com/areas/germany)
-- [France](https://gertifoods.com/areas/france)
-- [United Kingdom](https://gertifoods.com/areas/uk)
+- [Hungary](https://gertifoods.com/areas/hungary): tortillas only.
+- [Croatia](https://gertifoods.com/areas/croatia): tortillas only.
+- [Slovakia](https://gertifoods.com/areas/slovakia): tortillas only.
+- [Germany](https://gertifoods.com/areas/germany): tortillas only.
+- [France](https://gertifoods.com/areas/france): tortillas only.
+- [United Kingdom](https://gertifoods.com/areas/uk): tortillas only.
 
 ## Blog
 

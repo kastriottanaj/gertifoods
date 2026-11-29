@@ -117,7 +117,7 @@ export function buildLlmsFull({ origin, lang, t, products, blogPosts, areas, sup
   line('- Certification: ISO 22000');
   line('- Bake time on site: 30–35 minutes from frozen');
   line('- Sales model: B2B only, no consumer retail');
-  line('- Markets: Kosovo, Albania, Hungary, Croatia, Slovakia, Germany, France, United Kingdom');
+  line('- Markets: tortillas in Kosovo, Albania, Hungary, Croatia, Slovakia, Germany, France and the United Kingdom; byrek in Kosovo and Albania only');
   line();
   heading(3, text('about_choose_title') ?? 'Why businesses choose Gerti Foods');
   bullets([
