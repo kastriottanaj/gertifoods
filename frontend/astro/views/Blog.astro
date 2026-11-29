@@ -7,13 +7,15 @@ import '../styles/sections-classic.css';
 import { useTranslations, localePath, DEFAULT_LANG } from '../lib/i18n.js';
 import { blogPosts } from '../../src/data/blogPosts.js';
 import bakeryImage from '../../src/assets/bakery-interior.webp';
-import aboutImage from '../../src/assets/gerti-foods-about-us.webp';
+// The delivery truck for the supplier post (2026-11-29); it replaced a
+// photo of bread rolls, as Gerti does not make bread.
+import truckImage from '../../src/assets/areas-we-serve.webp';
 import pieImage from '../../src/assets/products/Pie.webp';
 
-const images = { bakery: bakeryImage, about: aboutImage, pie: pieImage };
+const images = { bakery: bakeryImage, truck: truckImage, pie: pieImage };
 const imageAlt = {
   bakery: 'img_alt_bakery_interior',
-  about: 'img_alt_production_line',
+  truck: 'areas_hero_alt',
   pie: 'img_alt_pie_pack',
 };
 

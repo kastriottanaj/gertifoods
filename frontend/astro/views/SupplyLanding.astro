@@ -14,7 +14,7 @@ import { useTranslations, localePath } from '../lib/i18n.js';
 import { breadcrumbSchema, jsonLd } from '../lib/schema.js';
 import { getSupplySegment, supplySegments } from '../../src/data/supply.js';
 import bakeryImage from '../../src/assets/bakery-interior.webp';
-import venueImage from '../../src/assets/gerti-foods-about-us.webp';
+import venueImage from '../../src/assets/lokale-restorante-hero.webp';
 import albaniaImage from '../../src/assets/gerti-foods-albania.webp';
 import kosovoImage from '../../src/assets/gerti-foods-kosovo.webp';
 import pieImage from '../../src/assets/products/Pie.webp';
@@ -23,7 +23,8 @@ import byrekPiecesImage from '../../src/assets/products/byrek-pieces.webp';
 const CALENDLY_URL = 'https://calendly.com/arlinda-gertifoods/30min';
 
 // Hero photo per segment. The two bakery-type buyers share the bakery
-// interior; venues get the photo AreaDetail already uses for its hotel card;
+// interior; venues get the lokale-restorante page's own hero (it was a
+// bread-roll photo until 2026-11-29);
 // markets get the byrek-pieces photo; the city and regional pages reuse their
 // country's area-page photo.
 const HEROES = {

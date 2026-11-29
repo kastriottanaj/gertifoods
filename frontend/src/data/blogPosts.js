@@ -213,7 +213,7 @@ export const blogPosts = [
     slug: 'choosing-reliable-food-supplier',
     published: '2026-07-22',
     updated: '2026-11-25',
-    image: 'about',
+    image: 'truck',
     related: ['how-half-baked-products-help-businesses', 'reduce-food-waste-with-bake-on-demand'],
     translations: {
       sq: {

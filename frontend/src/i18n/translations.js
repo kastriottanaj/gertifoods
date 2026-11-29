@@ -243,7 +243,6 @@ const translations = {
     img_alt_bakery_shelves: 'Brendia e një furre me rafte druri dhe furrë me dru në sfond.',
     img_alt_chicken_wrap: 'Wrap me tortilla, mish pule të pjekur në skarë dhe sallatë.',
     img_alt_tortilla_stack: 'Një pirg tortillash mbi një dërrasë druri, me domate.',
-    img_alt_production_line: 'Byrekë të pjekur në një shportë me kallinj gruri dhe miell, para linjës së prodhimit të Gerti Foods.',
     img_alt_pie_pack: 'Paketimi i byrekut me djathë Gerti Foods, 800 g, gati për furrë.',
     img_alt_mixed_byrek: 'Byrek të përzier Gerti Foods me spinaq, mish dhe djathë.',
 
@@ -1246,7 +1245,6 @@ const translations = {
     img_alt_bakery_shelves: 'Bakery interior with wooden shelves and a wood-fired oven at the back.',
     img_alt_chicken_wrap: 'Tortilla wraps filled with grilled chicken and salad.',
     img_alt_tortilla_stack: 'A stack of tortillas on a wooden board with tomatoes.',
-    img_alt_production_line: 'Baked flatbreads in a basket with wheat ears and flour, in front of the Gerti Foods production line.',
     img_alt_pie_pack: 'Gerti Foods cheese byrek packaging, 800 g, ready to bake.',
     img_alt_mixed_byrek: 'Mixed Gerti Foods byrek with spinach, meat and cheese.',
 
@@ -2230,7 +2228,6 @@ const translations = {
     img_alt_bakery_shelves: 'Bäckerei mit Holzregalen und einem Holzofen im Hintergrund.',
     img_alt_chicken_wrap: 'Tortilla-Wraps mit gegrilltem Hähnchen und Salat.',
     img_alt_tortilla_stack: 'Ein Stapel Tortillas auf einem Holzbrett mit Tomaten.',
-    img_alt_production_line: 'Gebackene Fladenbrote in einem Korb mit Weizenähren und Mehl vor der Produktionslinie von Gerti Foods.',
     img_alt_pie_pack: 'Verpackung des Käse-Böreks von Gerti Foods, 800 g, backfertig.',
     img_alt_mixed_byrek: 'Gemischte Börek von Gerti Foods mit Spinat, Fleisch und Käse.',
 
