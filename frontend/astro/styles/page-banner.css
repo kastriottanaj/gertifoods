@@ -183,4 +183,17 @@
     width: calc(100% - 32px);
     padding: 52px 0 70px;
   }
+
+  /* A German compound such as "Lebensmittellieferanten" is wider than a
+     phone screen at heading size, and German blog headings ran off the edge
+     (by up to 37px at 360px). Let the browser hyphenate long German words
+     here. Only words of 14+ letters qualify, and it splits one only when the
+     word can't fit on a line of its own. overflow-wrap breaks the word
+     anyway in a browser without a German dictionary. */
+  .page-banner h1:lang(de) {
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 14 6 6;
+    overflow-wrap: break-word;
+  }
 }
