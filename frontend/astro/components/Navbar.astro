@@ -15,6 +15,7 @@
 import { useTranslations, localePath } from '../lib/i18n.js';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import NavItems from './NavItems.astro';
+import { navCurrent } from '../lib/navCurrent.js';
 import { areas } from '../../src/data/areas.js';
 import brandLogo from '../../src/assets/gerti-foods-logo.webp';
 import '../styles/classic-header.css';
@@ -32,6 +33,8 @@ const { lang, variant = 'classic' } = Astro.props;
 const t = useTranslations(lang);
 const p = (path) => localePath(lang, path);
 const classic = variant === 'classic';
+// The menu marks the page you are on, like the desktop row (NavItems.astro).
+const current = (path, options) => navCurrent(Astro.url, path, options);
 ---
 
 <nav class:list={['navbar', classic && 'navbar--classic']}>
@@ -86,14 +89,14 @@ const classic = variant === 'classic';
   {/* Mobile / tablet menu */}
   <div class="navbar-overlay" aria-hidden="true" data-menu-overlay style="display:none"></div>
   <div id="navbar-mobile-menu" class="navbar-mobile" data-mobile-menu>
-    <a href={p('/products')}>{t('nav_products')}</a>
-    <a href={p('/about')}>{t('nav_about')}</a>
-    <a href={p('/blog')}>{t('nav_blog')}</a>
+    <a href={p('/products')} aria-current={current('/products')}>{t('nav_products')}</a>
+    <a href={p('/about')} aria-current={current('/about')}>{t('nav_about')}</a>
+    <a href={p('/blog')} aria-current={current('/blog')}>{t('nav_blog')}</a>
 
     {/* Areas accordion */}
     <div class="navbar-mobile-accordion">
       <div class="navbar-mobile-accordion-row">
-        <a href={p('/areas')}>{t('nav_areas')}</a>
+        <a href={p('/areas')} aria-current={current('/areas')}>{t('nav_areas')}</a>
         <button
           type="button"
           class="navbar-mobile-accordion-toggle"
@@ -108,12 +111,12 @@ const classic = variant === 'classic';
       </div>
       <div class="navbar-mobile-subnav" data-mobile-areas-menu style="display:none">
         {areas.map((area) => (
-          <a href={p(`/areas/${area.slug}`)}>{t(area.nameKey)}</a>
+          <a href={p(`/areas/${area.slug}`)} aria-current={current(`/areas/${area.slug}`, { exact: true })}>{t(area.nameKey)}</a>
         ))}
       </div>
     </div>
 
-    <a href={p('/imprint')}>{t('nav_imprint')}</a>
+    <a href={p('/imprint')} aria-current={current('/imprint')}>{t('nav_imprint')}</a>
 
     <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" class="navbar-book-btn">
       {t('footer_book_meeting')}

@@ -17,23 +17,28 @@
 // Astro components add no wrapper element, so the links stay direct children
 // of .navbar-links and the 14px flex gap and the German width maths in App.css
 // still apply.
+//
+// The link of the page you are on carries aria-current (see
+// lib/navCurrent.js), which classic-header.css shows in bold.
 import { useTranslations, localePath } from '../lib/i18n.js';
+import { navCurrent } from '../lib/navCurrent.js';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import { areas } from '../../src/data/areas.js';
 
 const { lang, part, calendlyUrl } = Astro.props;
 const t = useTranslations(lang);
 const p = (path) => localePath(lang, path);
+const current = (path, options) => navCurrent(Astro.url, path, options);
 ---
 
 {part === 'start' && (
   <>
-    <a href={p('/products')}>{t('nav_products')}</a>
-    <a href={p('/about')}>{t('nav_about')}</a>
-    <a href={p('/blog')}>{t('nav_blog')}</a>
+    <a href={p('/products')} aria-current={current('/products')}>{t('nav_products')}</a>
+    <a href={p('/about')} aria-current={current('/about')}>{t('nav_about')}</a>
+    <a href={p('/blog')} aria-current={current('/blog')}>{t('nav_blog')}</a>
     <div class="nav-dropdown" data-areas-dropdown>
       <div class="nav-dropdown-trigger">
-        <a href={p('/areas')}>{t('nav_areas')}</a>
+        <a href={p('/areas')} aria-current={current('/areas')}>{t('nav_areas')}</a>
         <button
           type="button"
           class="nav-dropdown-caret"
@@ -48,11 +53,15 @@ const p = (path) => localePath(lang, path);
       </div>
       <div class="nav-dropdown-menu" role="menu" data-areas-menu style="display:none">
         {areas.map((area) => (
-          <a href={p(`/areas/${area.slug}`)} role="menuitem">{t(area.nameKey)}</a>
+          <a
+            href={p(`/areas/${area.slug}`)}
+            role="menuitem"
+            aria-current={current(`/areas/${area.slug}`, { exact: true })}
+          >{t(area.nameKey)}</a>
         ))}
       </div>
     </div>
-    <a href={p('/imprint')}>{t('nav_imprint')}</a>
+    <a href={p('/imprint')} aria-current={current('/imprint')}>{t('nav_imprint')}</a>
   </>
 )}
 

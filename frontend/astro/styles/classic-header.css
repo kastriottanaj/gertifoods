@@ -98,11 +98,26 @@
   width: auto;
 }
 
-/* Links: white on red (4.96:1), white underline on hover. */
+/* Links: white on red (4.96:1), white underline on hover. Medium weight,
+   so the bold link of the current page stands out (next rule). */
 .navbar.navbar--classic .navbar-links > a,
 .navbar.navbar--classic .nav-dropdown-trigger > a {
   color: #fff;
-  font-weight: 600;
+  font-weight: 500;
+}
+
+/* The link of the page you are on is bold, as on the old Karrota site
+   (Kastriot, 2026-12-06). NavItems.astro sets aria-current on it: on the page
+   itself, or on its section for a product, blog post or country page. The
+   home page has no link of its own, so nothing is bold there.
+
+   The other links went from 600 to 500 at the same time: bold beside semibold
+   barely shows, and system fonts without a 600 cut (Roboto) draw 600 as bold,
+   which would make every link look current. */
+.navbar.navbar--classic .navbar-links > a[aria-current],
+.navbar.navbar--classic .nav-dropdown-trigger > a[aria-current],
+.navbar.navbar--classic .nav-dropdown-menu a[aria-current] {
+  font-weight: 700;
 }
 
 .navbar.navbar--classic .navbar-links > a:hover,
@@ -132,10 +147,12 @@
 
 /* Booking button inverted: white with red text, since a red button on a red
    bar would disappear. Scoped to the desktop row, so the mobile menu keeps
-   its red button on the white panel. */
+   its red button on the white panel. Its weight stays 600: it used to inherit
+   that from the link rule above, which is now 500. */
 .navbar.navbar--classic .navbar-links .navbar-book-btn {
   background: #fff;
   color: var(--primary) !important;
+  font-weight: 600;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
 }
 
@@ -165,6 +182,15 @@
 .navbar.navbar--classic .navbar-links .lang-btn-active:hover {
   background: #fff;
   color: var(--primary);
+}
+
+/* The phone and tablet menu marks the current page the same way
+   (Navbar.astro). Child combinators, because the language buttons in the menu
+   carry aria-current too and keep their own style. */
+.navbar.navbar--classic .navbar-mobile > a[aria-current],
+.navbar.navbar--classic .navbar-mobile-accordion-row > a[aria-current],
+.navbar.navbar--classic .navbar-mobile-subnav > a[aria-current] {
+  font-weight: 700;
 }
 
 .navbar.navbar--classic .navbar-toggle {

@@ -25,12 +25,18 @@ import {
 } from '../lib/i18n.js';
 import logo from '../../src/assets/gerti-foods-logo.webp';
 import { supplySegments } from '../../src/data/supply.js';
+import { navCurrent } from '../lib/navCurrent.js';
 
 const { lang, ctaLabel, langStyle = 'code' } = Astro.props;
 const t = useTranslations(lang);
 const p = (path) => localePath(lang, path);
 const currentPath = normalizePath(Astro.url.pathname);
 const langLabel = langStyle === 'name' ? LANG_LABELS[lang] : lang.toUpperCase();
+// The link of the page you are on is bold, as in the site header
+// (lib/navCurrent.js). Every page with this header is a /furnizim page, so in
+// practice "Për bizneset" is the one marked, plus the page's own entry in its
+// dropdown.
+const current = (path, options) => navCurrent(Astro.url, path, options);
 
 // "Për bizneset" opens a dropdown of the buyer-segment pages (the mockups
 // mark it with a caret); the hub itself is the first entry.
@@ -46,16 +52,16 @@ const SEGMENTS = supplySegments.map((s) => [
       <img src={logo.src} width={logo.width} height={logo.height} alt="Gerti Foods" />
     </a>
     <nav class="lp-nav">
-      <a href={p('/products')}>{t('nav_products')}</a>
+      <a href={p('/products')} aria-current={current('/products')}>{t('nav_products')}</a>
       <details class="lp-nav-drop">
-        <summary>{t('footer_col_business')} <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></summary>
+        <summary aria-current={current('/furnizim')}>{t('footer_col_business')} <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></summary>
         <div>
-          <a href={p('/furnizim')}>{t('supply_links_all')}</a>
-          {SEGMENTS.map(([path, name]) => <a href={p(path)}>{name}</a>)}
+          <a href={p('/furnizim')} aria-current={current('/furnizim', { exact: true })}>{t('supply_links_all')}</a>
+          {SEGMENTS.map(([path, name]) => <a href={p(path)} aria-current={current(path, { exact: true })}>{name}</a>)}
         </div>
       </details>
-      <a href={p('/areas')}>{t('lp_nav_areas')}</a>
-      <a href={p('/about')}>{t('nav_about')}</a>
+      <a href={p('/areas')} aria-current={current('/areas')}>{t('lp_nav_areas')}</a>
+      <a href={p('/about')} aria-current={current('/about')}>{t('nav_about')}</a>
     </nav>
     <div class="lp-header-end">
       <details class={`lp-lang${langStyle === 'name' ? ' lp-lang-boxed' : ''}`}>
@@ -71,10 +77,10 @@ const SEGMENTS = supplySegments.map((s) => [
     <details class="lp-menu">
       <summary aria-label={t('lp_menu')}><span></span><span></span><span></span></summary>
       <nav>
-        <a href={p('/products')}>{t('nav_products')}</a>
-        <a href={p('/furnizim')}>{t('footer_col_business')}</a>
-        <a href={p('/areas')}>{t('lp_nav_areas')}</a>
-        <a href={p('/about')}>{t('nav_about')}</a>
+        <a href={p('/products')} aria-current={current('/products')}>{t('nav_products')}</a>
+        <a href={p('/furnizim')} aria-current={current('/furnizim')}>{t('footer_col_business')}</a>
+        <a href={p('/areas')} aria-current={current('/areas')}>{t('lp_nav_areas')}</a>
+        <a href={p('/about')} aria-current={current('/about')}>{t('nav_about')}</a>
         <button type="button" class="lp-btn lp-btn-red" data-open-modal="sample">{ctaLabel}</button>
       </nav>
     </details>
