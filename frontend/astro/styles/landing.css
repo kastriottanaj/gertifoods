@@ -44,7 +44,11 @@
 .lp-nav-drop summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 3px; }
 .lp-nav-drop summary::-webkit-details-marker { display: none; }
 .lp-nav-drop summary svg { width: 13px; height: 13px; }
-.lp-nav-drop > div { position: absolute; left: -10px; top: calc(100% + 12px); min-width: 230px; padding: 6px; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.08); display: flex; flex-direction: column; }
+/* Both dropdown panels open across the scallop strip (.lp-header::after),
+   which is later in the DOM and so painted over their top 10-20px, covering
+   the first entry, until 2026-12-06. z-index 2 lifts them over it and over
+   the badge (z-index 1) where a panel meets it on small phones. */
+.lp-nav-drop > div { position: absolute; z-index: 2; left: -10px; top: calc(100% + 12px); min-width: 230px; padding: 6px; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.08); display: flex; flex-direction: column; }
 .lp-nav-drop > div a { padding: 9px 10px; border-radius: 6px; font-weight: 500; }
 .lp-nav-drop > div a:hover { background: var(--soft); }
 .lp-header-end { grid-column: 3; grid-row: 1; justify-self: end; display: flex; align-items: center; gap: 16px; }
@@ -53,7 +57,7 @@
 .lp-lang summary::-webkit-details-marker { display: none; }
 .lp-lang summary svg { width: 14px; height: 14px; }
 .lp-lang-boxed summary { padding: 8px 12px; border: 1px solid rgba(255,255,255,.6); border-radius: 7px; font-weight: 500; }
-.lp-lang div { position: absolute; right: 0; top: calc(100% + 4px); min-width: 130px; padding: 6px; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.08); display: flex; flex-direction: column; }
+.lp-lang div { position: absolute; z-index: 2; right: 0; top: calc(100% + 4px); min-width: 130px; padding: 6px; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.08); display: flex; flex-direction: column; }
 .lp-lang div a { padding: 8px 10px; border-radius: 6px; font-weight: 500; }
 .lp-lang div a:hover, .lp-lang div a[aria-current] { background: var(--soft); }
 .lp-header-cta { min-height: 40px; padding: 0 18px; font-size: 13px; }
