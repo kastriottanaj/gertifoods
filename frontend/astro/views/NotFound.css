@@ -68,7 +68,6 @@
   color: #fff;
   font-size: clamp(1.5rem, 3.4vw, 2.3rem);
   font-weight: 700;
-  letter-spacing: -0.02em;
 }
 
 .nf-rule {

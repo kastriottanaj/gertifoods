@@ -72,7 +72,6 @@
   font-size: 2.8rem;
   font-weight: 800;
   line-height: 1.08;
-  letter-spacing: -0.8px;
   margin-bottom: 18px;
   text-wrap: balance;
 }
@@ -200,7 +199,6 @@
   font-weight: 800;
   font-size: 1.35rem;
   line-height: 1.05;
-  letter-spacing: -0.5px;
 }
 .home-hero-barlabel {
   color: rgba(255, 255, 255, 0.66);
@@ -217,7 +215,6 @@
   color: var(--text);
   line-height: 1.25;
   margin-bottom: 6px;
-  letter-spacing: -0.3px;
 }
 
 .hero-form-subtext {
@@ -366,7 +363,6 @@
   font-size: 2.1rem;
   font-weight: 800;
   line-height: 1.15;
-  letter-spacing: -0.6px;
   color: var(--text);
   margin-bottom: 14px;
   text-wrap: balance;
@@ -500,7 +496,6 @@
   font-size: 2.1rem;
   font-weight: 800;
   line-height: 1.15;
-  letter-spacing: -0.6px;
   color: var(--text);
   margin-bottom: 14px;
   text-wrap: balance;
@@ -665,7 +660,6 @@
   font-size: 2.1rem;
   font-weight: 800;
   line-height: 1.15;
-  letter-spacing: -0.6px;
   color: var(--text);
   margin-bottom: 14px;
   text-wrap: balance;
@@ -743,7 +737,6 @@
   color: var(--text);
   line-height: 1.25;
   margin: 6px 0 8px;
-  letter-spacing: -0.2px;
 }
 
 .home-pillar-body {
@@ -786,7 +779,6 @@
   font-size: 1.9rem;
   font-weight: 800;
   line-height: 1.15;
-  letter-spacing: -0.6px;
   color: var(--text);
   margin-bottom: 14px;
   text-wrap: balance;
@@ -892,7 +884,6 @@
   font-weight: 800;
   color: var(--text);
   margin: 0 0 4px;
-  letter-spacing: -0.2px;
 }
 
 .home-category-body p {
@@ -951,7 +942,6 @@
   font-size: 2.1rem;
   font-weight: 800;
   line-height: 1.15;
-  letter-spacing: -0.6px;
   color: var(--text);
   margin-bottom: 14px;
   text-wrap: balance;
@@ -1024,7 +1014,6 @@
   color: var(--text);
   margin: 0 0 8px;
   line-height: 1.3;
-  letter-spacing: -0.2px;
 }
 
 .home-process-step-body {
@@ -1099,7 +1088,6 @@
   font-size: 2.1rem;
   font-weight: 800;
   line-height: 1.15;
-  letter-spacing: -0.6px;
   color: white;
   margin-bottom: 14px;
   text-wrap: balance;
@@ -1192,7 +1180,6 @@
   font-size: 2.1rem;
   font-weight: 800;
   line-height: 1.14;
-  letter-spacing: -0.7px;
   color: var(--text);
   margin-bottom: 20px;
   text-wrap: balance;
@@ -1223,7 +1210,6 @@
   font-size: 2.2rem;
   font-weight: 800;
   color: var(--primary);
-  letter-spacing: -1px;
   line-height: 1;
 }
 
@@ -1343,7 +1329,6 @@
   font-size: 2rem;
   font-weight: 800;
   line-height: 1.18;
-  letter-spacing: -0.6px;
   color: white;
   margin: 0 0 12px;
   text-wrap: balance;

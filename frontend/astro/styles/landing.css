@@ -7,7 +7,7 @@
 .landing-app .main-content { max-width: none; padding: 0; }
 .lp { --red: #da2030; --red-dark: #b8162a; --green: #00723b; --ink: #171717; --muted: #6b6b6b; --line: #e6e4df; --soft: #f5f4f0; color: var(--ink); background: #fff; font-size: 15px; line-height: 1.45; }
 .lp-wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
-.lp h1, .lp h2, .lp h3 { margin: 0; letter-spacing: -0.02em; }
+.lp h1, .lp h2, .lp h3 { margin: 0; }
 /* :where() keeps this reset at one class's weight, so the button and call
    bar colours further down win. As `.lp a` it outweighed them on every link:
    outlined buttons showed black text instead of red, and the solid red card

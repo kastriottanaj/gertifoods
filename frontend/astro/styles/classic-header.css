@@ -58,8 +58,9 @@
 }
 
 /* Each side column is (1200 - 144 badge - 2 × 20 gap) / 2 = 508px. Measured
-   widths at 18px, start | end (headless Chrome, 2026-11-08): Albanian
-   489 | 422, German 433 | 490, English 423 | 426. If a side outgrows 508px,
+   widths at 18px, start | end, on the widest page (headless Chrome,
+   2026-12-06, DM Sans, current link bold): Albanian 487 | 384, German
+   430 | 400, English 421 | 394. If a side outgrows 508px,
    its 1fr track grows and the badge slides off centre, so re-measure after
    changing any nav label. */
 .navbar.navbar--classic .navbar-links--start {

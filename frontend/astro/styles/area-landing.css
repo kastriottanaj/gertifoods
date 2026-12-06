@@ -15,7 +15,7 @@
 .al-wrap { width: min(1180px, calc(100% - 48px)); margin-left: auto; margin-right: auto; }
 /* :where() keeps the resets at zero weight, so `.al-hero-body`'s margin and
    the like win over them. */
-.al :where(h1, h2, h3) { margin: 0; letter-spacing: -0.02em; }
+.al :where(h1, h2, h3) { margin: 0; }
 .al :where(p) { margin: 0; }
 .al :where(a) { color: inherit; text-decoration: none; }
 

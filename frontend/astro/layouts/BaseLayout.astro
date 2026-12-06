@@ -34,6 +34,10 @@ import { islandMessages } from '../lib/islandMessages.js';
 // scoped entirely to .home-* selectors and is loaded by the home page alone.
 import '../../src/App.css';
 import '../../src/index.css';
+// The site font's main file, preloaded below. It is the same file
+// src/index.css's @font-face points at, so both resolve to one hashed URL
+// and the browser downloads it once.
+import dmSansLatin from '../../src/assets/fonts/dm-sans-latin-wght400-900.woff2?url';
 
 const {
   title,
@@ -227,6 +231,13 @@ const popupMessages = islandMessages(lang, 'popup');
         <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />
       )
     }
+
+    {/* DM Sans sets every line of text on every page. Without this the browser
+        would only learn about the file after parsing the inlined CSS, and the
+        first paint would more often be the fallback face. crossorigin is
+        required: fonts are always fetched in CORS mode, and a preload without
+        it is not reused, so the font would download twice. */}
+    <link rel="preload" as="font" type="font/woff2" href={dmSansLatin} crossorigin />
 
     <!-- Google tag (gtag.js) + Consent Mode v2.
 

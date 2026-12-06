@@ -1,8 +1,76 @@
-/* The DM Sans webfont was loaded here via @import but is blocked in production
-   by the Content-Security-Policy (style-src/font-src do not allow Google's
-   domains), so the site already renders with the system-ui fallback below. The
-   @import only added a render-blocking, ultimately-failing request, so it was
-   removed. Self-host the font and add it to the CSP if a custom face is wanted. */
+/* DM Sans, self-hosted since 2026-12-06 (see src/assets/fonts/README.md).
+   It used to come from Google Fonts through an @import, which the CSP blocks
+   (font-src 'self' data:), so that @import was removed and every visitor saw
+   their system font. The brandbook's typeface is Axiforma, and DM Sans is its
+   web fallback.
+
+   One variable file per subset, upright, weights 400-900. The browser
+   downloads a subset only when a page contains characters from its
+   unicode-range, and today every page needs only the first. BaseLayout.astro
+   preloads that one, and scripts/inline-critical-css.js keeps these rules in
+   each page's inlined CSS so the download starts at once.
+
+   Headings need no negative letter-spacing. DM Sans tightens its own spacing
+   as text gets bigger (the optical-size axis follows the font size up to
+   40px), so the values tuned for the system font squeezed the letters
+   together twice; they were removed with the switch. Only the 144px 404
+   numeral (NotFound.css), well past that range, keeps its own. */
+@font-face {
+  font-family: 'DM Sans';
+  src: url('./assets/fonts/dm-sans-latin-wght400-900.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('./assets/fonts/dm-sans-latin-ext-wght400-900.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Arial scaled to DM Sans's metrics. It shows only in the moment before DM
+   Sans arrives on a first visit, and the scaling stops lines re-wrapping, and
+   the page jumping, when DM Sans swaps in. The numbers are measured on the
+   site's own text; see the fonts README. The unicode-range matches DM Sans,
+   so arrows and icon symbols that DM Sans lacks still come from the system
+   font, exactly as before. Without Arial (Android, Linux) this face is
+   skipped and system-ui takes its place. */
+@font-face {
+  font-family: 'DM Sans Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 400;
+  font-style: normal;
+  size-adjust: 103.25%;
+  ascent-override: 96.08%;
+  descent-override: 30.02%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2000-206F, U+20A0-20C4, U+2113, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+2C60-2C7F, U+A720-A7FF, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'DM Sans Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 700;
+  font-style: normal;
+  size-adjust: 98%;
+  ascent-override: 101.22%;
+  descent-override: 31.63%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2000-206F, U+20A0-20C4, U+2113, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+2C60-2C7F, U+A720-A7FF, U+FEFF, U+FFFD;
+}
 
 :root {
   /* Brand Colors - from GertiFoods brandbook */
@@ -42,7 +110,7 @@
 }
 
 body {
-  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  font-family: 'DM Sans', 'DM Sans Fallback', system-ui, -apple-system, sans-serif;
   color: var(--text);
   background: var(--bg);
   line-height: 1.6;

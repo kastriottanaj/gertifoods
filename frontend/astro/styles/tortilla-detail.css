@@ -54,7 +54,6 @@
 .tt-page h2 {
   font-size: clamp(21px, 2.1vw, 27px);
   line-height: 1.25;
-  letter-spacing: -0.02em;
   margin: 0;
 }
 .tt-page h3 {
@@ -128,7 +127,6 @@
   margin: 16px 0 0;
   font-size: clamp(30px, 3.5vw, 43px);
   line-height: 1.14;
-  letter-spacing: -0.025em;
 }
 .tt-lead {
   margin: 16px 0 0;
