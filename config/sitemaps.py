@@ -94,6 +94,15 @@ PAGE_ROUTES = {
         + LANDING_SHARED,
         'keys': 'supply_index',
     },
+    # Tortillas under the buyer's own brand (2026-12-07). Its view has its
+    # own stylesheet, which dates the page too.
+    '/private-label': {
+        'changefreq': 'monthly',
+        'priority': 0.8,
+        'sources': page_sources('private-label', 'PrivateLabel.astro')
+        + (f'{ASTRO}/styles/private-label.css',),
+        'keys': 'pl',
+    },
     '/imprint': {
         'changefreq': 'yearly',
         'priority': 0.3,

@@ -230,6 +230,25 @@ export function buildLlmsFull({ origin, lang, t, products, blogPosts, areas, sup
     ]);
   }
 
+  // Tortillas under the buyer's own brand (tortillas only).
+  heading(3, `${text('pl_eyebrow') ?? 'Private label'}: ${text('pl_title') ?? ''} (${url(lang, '/private-label')})`);
+  para(text('pl_intro'));
+  bullets([
+    ['pl_choose_brand', 'pl_choose_brand_body'],
+    ['pl_choose_size', 'pl_choose_size_body'],
+    ['pl_choose_design', 'pl_choose_design_body'],
+  ]);
+  para(text('pl_band'));
+  if (has('pl_steps_title')) {
+    line(`${text('pl_steps_title')}:`);
+    line();
+    bullets([
+      ['pl_step_1', 'pl_step_1_body'],
+      ['pl_step_2', 'pl_step_2_body'],
+      ['pl_step_3', 'pl_step_3_body'],
+    ]);
+  }
+
   // ---------------------------------------------------------------- areas
   heading(2, `Where we deliver (${url(lang, '/areas')})`);
   para(text('areas_intro'));

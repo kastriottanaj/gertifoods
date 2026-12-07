@@ -1,0 +1,280 @@
+---
+// Private label page (/private-label), added 2026-12-07. Kastriot asked for
+// a page like https://turka.pl/private-label/ to say that Gerti Foods also
+// produces under the buyer's own brand. Turka's three blocks, in the site's
+// classic style:
+//
+//   - hero: the white curve over the tortillas-on-flame banner (the tortilla
+//     page's photo), the copy on the left, and on the right a tortilla pack
+//     drawn below in SVG with "your brand" on its label (Kastriot chose a
+//     drawn pack, 2026-12-07; swap in a real mockup when one exists).
+//   - "You choose, we produce": the three things a buyer may choose.
+//   - a dark statement band (same factory, ISO 22000).
+//   - how working together starts, three steps beside the factory photo,
+//     with the quote button and the phone number.
+//
+// TORTILLAS ONLY: no private-label byrek. What the page may promise was
+// confirmed by Kastriot: the buyer's brand on the pack, the size and weight
+// they choose, and our team's help with the pack design. Never a custom
+// recipe or flavour, and no capacity figure (Turka's page leads with one).
+//
+// Every quote button opens the site's sample/offer modal with the lead
+// source `private_label` and the products field already filled in.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BannerSwoosh from '../components/BannerSwoosh.astro';
+import ModalHost from '../islands/ModalHost.jsx';
+import { islandMessages } from '../lib/islandMessages.js';
+import { useTranslations, localePath } from '../lib/i18n.js';
+// "Traditional Tortillas Cooking on Open Flame" by Alejandro JV,
+// https://www.pexels.com/photo/36971424/ (Pexels licence: free for commercial
+// use). Also the tortilla page's banner.
+import bannerImage from '../../src/assets/home-hero-tortillas.webp';
+// Gerti's own photo of the factory in Prizren (also in the lead popup).
+import factoryImage from '../../src/assets/gerti-foods-factory-prizren.webp';
+import '../styles/private-label.css';
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const p = (path) => localePath(lang, path);
+
+const PHONE = '+383 49 111 150';
+const PHONE_HREF = 'tel:+38349111150';
+
+// The pack's label: two words, one per line ("MARKA JOTE", "YOUR BRAND",
+// "IHRE MARKE").
+const brandLines = t('pl_pack_brand').split(' ');
+
+// Toast spots on the drawn tortilla, at fixed pseudo-random places: a seeded
+// generator, so every build draws the same tortilla. Centre (180, 196) and
+// radius 136 are the tortilla's in the SVG below; the spots stay inside 122,
+// and a few big, faint patches give it the griddle's uneven toasting.
+function seeded(seed) {
+  let state = seed;
+  return () => {
+    state = (state * 16807) % 2147483647;
+    return (state - 1) / 2147483646;
+  };
+}
+const rand = seeded(20261207);
+const spot = (maxDistance, minSize, sizeRange, minOpacity, opacityRange) => {
+  const angle = rand() * Math.PI * 2;
+  const distance = Math.sqrt(rand()) * maxDistance;
+  const rx = minSize + rand() * sizeRange;
+  return {
+    cx: (180 + Math.cos(angle) * distance).toFixed(1),
+    cy: (196 + Math.sin(angle) * distance).toFixed(1),
+    rx: rx.toFixed(1),
+    ry: (rx * (0.55 + rand() * 0.4)).toFixed(1),
+    rotate: Math.round(rand() * 180),
+    opacity: (minOpacity + rand() * opacityRange).toFixed(2),
+  };
+};
+const patches = Array.from({ length: 12 }, () => spot(104, 12, 12, 0.1, 0.12));
+const spots = Array.from({ length: 64 }, () => spot(122, 1.6, 6.4, 0.35, 0.45));
+
+const CHOICES = [
+  {
+    key: 'brand',
+    // A tag: the label that carries the buyer's brand.
+    icon: '<path d="M3.5 12.6V4.5a1 1 0 011-1h8.1a1 1 0 01.7.3l7.4 7.4a1 1 0 010 1.4l-8.1 8.1a1 1 0 01-1.4 0l-7.4-7.4a1 1 0 01-.3-.7z"/><circle cx="8.3" cy="8.3" r="1.6"/>',
+  },
+  {
+    key: 'size',
+    // A kitchen scale: size and weight.
+    icon: '<path d="M5 6h14"/><path d="M12 6v3"/><rect x="5" y="9" width="14" height="11" rx="2.5"/><circle cx="12" cy="14.5" r="3"/><path d="M12 14.5l1.7-1.7"/>',
+  },
+  {
+    key: 'design',
+    // A paint palette: the pack design.
+    icon: '<path d="M12 3.5a8.5 8.5 0 100 17c1 0 1.6-.7 1.6-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5h1.9a4.6 4.6 0 004.6-4.6C20.8 6.9 16.9 3.5 12 3.5z"/><circle cx="7.6" cy="11.6" r="1.2"/><circle cx="9.6" cy="7.6" r="1.2"/><circle cx="14.4" cy="7.6" r="1.2"/><circle cx="17" cy="11.2" r="1.2"/>',
+  },
+];
+
+const STEPS = [1, 2, 3];
+---
+
+<BaseLayout
+  title={t('pl_seo_title')}
+  description={t('pl_meta')}
+  lang={lang}
+  appClass=" pl-app"
+  brandSuffix={false}
+>
+  <div class="pl">
+    <!-- ── Hero ─────────────────────────────────────────────────────────── -->
+    <section class="pl-hero">
+      <img src={bannerImage.src} width={bannerImage.width} height={bannerImage.height} alt="" class="pl-hero-img" fetchpriority="high" />
+      <div class="pl-hero-shade"></div>
+      <BannerSwoosh />
+      <div class="pl-wrap pl-hero-inner">
+        <div class="pl-hero-copy">
+          <p class="pl-eyebrow">{t('pl_eyebrow')}</p>
+          <h1>{t('pl_title')}</h1>
+          <p class="pl-hero-body">{t('pl_intro')}</p>
+          <div class="pl-hero-actions">
+            <button type="button" class="pl-btn pl-btn-red" data-open-modal="sample" data-modal-products={t('pl_modal_products')}>{t('pl_cta_quote')}</button>
+            <a href={p('/products/tortilla')} class="pl-btn pl-btn-outline">{t('pl_cta_tortillas')}</a>
+          </div>
+        </div>
+
+        <div class="pl-hero-pack">
+          <svg class="pl-pack" viewBox="0 0 360 440" role="img" aria-label={t('pl_pack_alt')}>
+            <defs>
+              <radialGradient id="pl-dough" cx="44%" cy="40%" r="62%">
+                <stop offset="0" stop-color="#f8e8c6" />
+                <stop offset=".68" stop-color="#f0d6a4" />
+                <stop offset="1" stop-color="#e0bb7c" />
+              </radialGradient>
+              {/* Flour mottling: noise, tinted brown, kept only where the
+                  tortilla is. */}
+              <filter id="pl-grain" x="0" y="0" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="11" result="noise" />
+                <feColorMatrix in="noise" type="matrix" values="0 0 0 0 .62  0 0 0 0 .43  0 0 0 0 .22  2.1 0 0 0 -1.12" result="tint" />
+                <feComposite in="tint" in2="SourceGraphic" operator="in" />
+              </filter>
+              <filter id="pl-soft" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation=".8" />
+              </filter>
+              <filter id="pl-softer" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="5" />
+              </filter>
+              {/* The film's shine: two diagonal streaks. */}
+              <linearGradient id="pl-sheen" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".5" />
+                <stop offset=".22" stop-color="#fff" stop-opacity=".06" />
+                <stop offset=".46" stop-color="#fff" stop-opacity=".2" />
+                <stop offset=".58" stop-color="#fff" stop-opacity=".03" />
+                <stop offset="1" stop-color="#fff" stop-opacity=".12" />
+              </linearGradient>
+              {/* The crimped seals at the top and bottom of the bag. */}
+              <pattern id="pl-crimp" width="5" height="26" patternUnits="userSpaceOnUse">
+                <path d="M2.5 0V26" stroke="#000" stroke-opacity=".13" stroke-width="1.3" />
+              </pattern>
+              {/* The bag, with its hanging slot cut out of the top seal. */}
+              <mask id="pl-bag-mask">
+                <rect x="14" y="8" width="332" height="424" rx="16" fill="#fff" />
+                <rect x="160" y="17" width="40" height="9" rx="4.5" fill="#000" />
+              </mask>
+            </defs>
+
+            <g mask="url(#pl-bag-mask)">
+              <rect x="14" y="8" width="332" height="424" fill="#f3f1ec" />
+
+              {/* A stack of tortillas: three edges peeking out below the top
+                  one, just above the printed band. */}
+              <circle cx="180" cy="211" r="136" fill="#caa060" />
+              <circle cx="180" cy="206" r="136" fill="#e2be7f" />
+              <circle cx="180" cy="201" r="136" fill="#d3aa6a" />
+              <circle cx="180" cy="196" r="136" fill="url(#pl-dough)" />
+              <circle cx="180" cy="196" r="136" fill="#fff" filter="url(#pl-grain)" />
+              <g fill="#b0702f" filter="url(#pl-softer)">
+                {patches.map((s) => (
+                  <ellipse cx={s.cx} cy={s.cy} rx={s.rx} ry={s.ry} opacity={s.opacity} transform={`rotate(${s.rotate} ${s.cx} ${s.cy})`} />
+                ))}
+              </g>
+              <g fill="#8d4f1b" filter="url(#pl-soft)">
+                {spots.map((s) => (
+                  <ellipse cx={s.cx} cy={s.cy} rx={s.rx} ry={s.ry} opacity={s.opacity} transform={`rotate(${s.rotate} ${s.cx} ${s.cy})`} />
+                ))}
+              </g>
+              <circle cx="180" cy="196" r="134.5" fill="none" stroke="#d2a660" stroke-width="3" stroke-opacity=".55" />
+
+              {/* The film over everything. */}
+              <rect x="14" y="8" width="332" height="424" fill="#fff" fill-opacity=".1" />
+              <rect x="14" y="8" width="332" height="424" fill="url(#pl-sheen)" />
+
+              {/* Printed band along the bottom, with the product name. */}
+              <path d="M14 344C104 322 226 372 346 336V432H14Z" fill="#da2030" />
+              <text x="180" y="392" class="pl-pack-product" text-anchor="middle">{t('pl_pack_product')}</text>
+
+              {/* Seals. */}
+              <rect x="14" y="8" width="332" height="26" fill="#fff" fill-opacity=".82" />
+              <rect x="14" y="8" width="332" height="26" fill="url(#pl-crimp)" />
+              <rect x="14" y="406" width="332" height="26" fill="#fff" fill-opacity=".3" />
+              <rect x="14" y="406" width="332" height="26" fill="url(#pl-crimp)" />
+            </g>
+
+            {/* The label where the buyer's brand goes: a dashed "place your
+                brand here" frame. */}
+            <rect x="62" y="96" width="236" height="132" rx="18" fill="#fff" />
+            <rect x="71" y="105" width="218" height="114" rx="12" fill="none" stroke="#da2030" stroke-width="2" stroke-dasharray="7 6" />
+            <text x="180" y="155" class="pl-pack-brand" text-anchor="middle">{brandLines[0]}</text>
+            <text x="180" y="200" class="pl-pack-brand" text-anchor="middle">{brandLines.slice(1).join(' ')}</text>
+
+            <rect x="14.5" y="8.5" width="331" height="423" rx="15.5" fill="none" stroke="#000" stroke-opacity=".1" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── What the buyer chooses ───────────────────────────────────────── -->
+    <section class="pl-wrap pl-choose">
+      <h2 class="pl-title">{t('pl_choose_title')}</h2>
+      <div class="pl-choices">
+        {CHOICES.map(({ key, icon }) => (
+          <article class="pl-choice">
+            <span class="pl-choice-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={icon} /></svg>
+            </span>
+            <h3>{t(`pl_choose_${key}`)}</h3>
+            <p>{t(`pl_choose_${key}_body`)}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- ── Statement band ───────────────────────────────────────────────── -->
+    <section class="pl-band">
+      <div class="pl-wrap">
+        <p>{t('pl_band')}</p>
+      </div>
+    </section>
+
+    <!-- ── How working together starts ──────────────────────────────────── -->
+    <section class="pl-wrap pl-steps">
+      <div class="pl-steps-copy">
+        <h2>{t('pl_steps_title')}</h2>
+        <p class="pl-steps-intro">{t('pl_steps_intro')}</p>
+        <ol class="pl-step-list">
+          {STEPS.map((n) => (
+            <li>
+              <span class="pl-step-number" aria-hidden="true">{n}</span>
+              <div>
+                <h3>{t(`pl_step_${n}`)}</h3>
+                <p>{t(`pl_step_${n}_body`)}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div class="pl-steps-actions">
+          <button type="button" class="pl-btn pl-btn-red" data-open-modal="sample" data-modal-products={t('pl_modal_products')}>{t('pl_cta_quote')}</button>
+          <a href={PHONE_HREF} class="pl-phone">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01z"/></svg>
+            {PHONE}
+          </a>
+        </div>
+      </div>
+      <figure class="pl-steps-photo">
+        <img src={factoryImage.src} width={factoryImage.width} height={factoryImage.height} alt={t('pl_factory_alt')} loading="lazy" decoding="async" />
+      </figure>
+    </section>
+  </div>
+
+  <ModalHost client:load lang={lang} messages={islandMessages(lang)} sampleSource="private_label" closeOnSampleSuccess={true} />
+</BaseLayout>
+
+<script>
+  // The modal bridge every landing page has: the static buttons dispatch the
+  // event the ModalHost island listens for (the pending slot covers a click
+  // before it hydrates), and data-modal-products fills in the form's
+  // products field, as on the tortilla page.
+  document.querySelectorAll<HTMLElement>('[data-open-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const name = btn.dataset.openModal;
+      const products = btn.dataset.modalProducts;
+      const detail = products ? { modal: name, products } : name;
+      (window as any).__gfPendingModal = detail;
+      window.dispatchEvent(new CustomEvent('gf:open-modal', { detail }));
+    });
+  });
+</script>

@@ -1,0 +1,11 @@
+---
+// English and German routes: /en/private-label and /de/private-label.
+import PrivateLabel from '../../views/PrivateLabel.astro';
+import { localeStaticPaths } from '../../lib/i18n.js';
+
+export const getStaticPaths = localeStaticPaths;
+
+const { lang } = Astro.params;
+---
+
+<PrivateLabel lang={lang} />

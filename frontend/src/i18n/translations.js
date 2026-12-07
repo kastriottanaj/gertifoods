@@ -6,6 +6,7 @@ const translations = {
     nav_areas: 'Zonat që Mbulojmë',
     nav_blog: 'Blog',
     nav_imprint: 'Impresum',
+    nav_private_label: 'Private Label',
 
     // Blog
     blog_title: 'Njohuri për bizneset ushqimore',
@@ -336,6 +337,43 @@ const translations = {
     tt_for_catering_body: 'Sasi të mëdha, të dorëzuara në kohë — për çdo event.',
     tt_cta_title: 'Kërko mostra dhe çmimet e shumicës',
     tt_cta_body: 'Na trego çfarë sasish të duhen dhe në cilën fushë vepron — ekipi ynë i shitjes kthehet me çmimet dhe porositë minimale.',
+    // Private label page (/private-label), added 2026-12-07 after
+    // turka.pl/private-label. TORTILLAS ONLY. Kastriot confirmed what may be
+    // promised: the buyer's brand on the pack, the size and weight they
+    // choose, and our team's help with the pack design. Never a custom recipe
+    // or flavour, and no capacity figure (Turka's page leads with one).
+    pl_seo_title: 'Private label tortilla me markën tënde | Gerti Foods',
+    pl_meta: 'Tortilla të freskëta nga fabrika jonë në Prizren, me markën tënde në paketim. Ti zgjedh madhësinë dhe peshën, ne ndihmojmë me dizajnin. Kërko ofertë.',
+    pl_eyebrow: 'Private label',
+    pl_title: 'Tortillat tona, me markën tënde',
+    pl_intro: 'Ke markën tënde dhe do të shtosh tortilla në asortimentin tënd? Ne i prodhojmë në fabrikën tonë në Prizren dhe i paketojmë me emrin, logon dhe ngjyrat e tua. Ti zgjedh madhësinë dhe peshën, ne të ndihmojmë me dizajnin e paketimit.',
+    pl_cta_quote: 'Kërko ofertë',
+    pl_cta_tortillas: 'Shiko tortillat',
+    // Written into the offer form's "products" field by the page's buttons,
+    // so sales sees at once that the enquiry is for private label.
+    pl_modal_products: 'Tortilla me markën time (private label)',
+    // The pack drawn in the hero. pl_pack_brand is split at its space into two
+    // lines, so keep it to two short words.
+    pl_pack_alt: 'Paketim tortillash me hapësirë për markën tënde',
+    pl_pack_brand: 'MARKA JOTE',
+    pl_pack_product: 'TORTILLA',
+    pl_choose_title: 'Ti zgjedh, ne prodhojmë',
+    pl_choose_brand: 'Marka jote në paketim',
+    pl_choose_brand_body: 'Tortillat dalin në treg me emrin, logon dhe ngjyrat e tua, si produkti yt.',
+    pl_choose_size: 'Madhësia dhe pesha',
+    pl_choose_size_body: 'Ti vendos madhësinë e tortillës dhe peshën e pakos, sipas klientëve të tu.',
+    pl_choose_design: 'Ndihmë me dizajnin',
+    pl_choose_design_body: 'Ekipi ynë të ndihmon ta përgatisësh dizajnin e paketimit, gati për shtyp.',
+    pl_band: 'Marka jote, cilësia jonë: tortilla të freskëta nga e njëjta fabrikë në Prizren, e certifikuar ISO 22000.',
+    pl_steps_title: 'Si fillon bashkëpunimi',
+    pl_steps_intro: 'Bashkëpunimi i mirë nis me komunikim të qartë. Na trego çfarë të duhet dhe të kthejmë përgjigje me ofertë.',
+    pl_step_1: 'Na trego çfarë të duhet',
+    pl_step_1_body: 'Madhësinë, peshën dhe sasinë e tortillave për markën tënde.',
+    pl_step_2: 'Përgatisim paketimin',
+    pl_step_2_body: 'Ti sjell markën, ne të ndihmojmë ta kthesh në paketim gati për shtyp.',
+    pl_step_3: 'Prodhojmë për ty',
+    pl_step_3_body: 'Tortillat prodhohen dhe paketohen me markën tënde në fabrikën tonë në Prizren.',
+    pl_factory_alt: 'Fabrika e Gerti Foods në Prizren',
 
     // Areas we serve
     areas_title: 'Zonat që Mbulojmë',
@@ -1014,6 +1052,7 @@ const translations = {
     nav_areas: 'Areas We Serve',
     nav_blog: 'Blog',
     nav_imprint: 'Imprint',
+    nav_private_label: 'Private Label',
 
     // Blog
     blog_title: 'Insights for food businesses',
@@ -1322,6 +1361,35 @@ const translations = {
     tt_for_catering_body: 'Large volumes, delivered on time — for every event.',
     tt_cta_title: 'Request samples and wholesale prices',
     tt_cta_body: 'Tell us what volumes you need and what field you work in — our sales team will come back to you with prices and minimum orders.',
+    // Private label page (/private-label). Tortillas only; see the note in sq.
+    pl_seo_title: 'Private Label Tortillas Under Your Brand | Gerti Foods',
+    pl_meta: 'Fresh tortillas from our ISO 22000 factory in Prizren, packed under your brand. You choose size and weight, we help with the pack design. Request a quote.',
+    pl_eyebrow: 'Private label',
+    pl_title: 'Our tortillas, under your brand',
+    pl_intro: 'Have your own brand and want tortillas in your range? We make them in our factory in Prizren and pack them with your name, logo and colours. You choose the size and weight; we help you with the pack design.',
+    pl_cta_quote: 'Request a quote',
+    pl_cta_tortillas: 'See the tortillas',
+    pl_modal_products: 'Tortillas under my own brand (private label)',
+    pl_pack_alt: 'A tortilla pack with room for your brand',
+    pl_pack_brand: 'YOUR BRAND',
+    pl_pack_product: 'TORTILLAS',
+    pl_choose_title: 'You choose, we produce',
+    pl_choose_brand: 'Your brand on the pack',
+    pl_choose_brand_body: 'Your tortillas reach the market with your name, logo and colours, as your own product.',
+    pl_choose_size: 'Size and weight',
+    pl_choose_size_body: 'You decide the size of the tortilla and the weight of the pack, to suit your customers.',
+    pl_choose_design: 'Help with the design',
+    pl_choose_design_body: 'Our team helps you prepare the pack design, ready for print.',
+    pl_band: 'Your brand, our quality: fresh tortillas from the same factory in Prizren, certified to ISO 22000.',
+    pl_steps_title: 'How we start working together',
+    pl_steps_intro: 'Good partnerships start with clear communication. Tell us what you need and we will come back to you with an offer.',
+    pl_step_1: 'Tell us what you need',
+    pl_step_1_body: 'The size, weight and quantity of tortillas for your brand.',
+    pl_step_2: 'We prepare the pack',
+    pl_step_2_body: 'You bring the brand; we help you turn it into a pack ready for print.',
+    pl_step_3: 'We produce for you',
+    pl_step_3_body: 'Your tortillas are made and packed under your brand in our factory in Prizren.',
+    pl_factory_alt: 'The Gerti Foods factory in Prizren',
 
     // Areas we serve
     areas_title: 'Areas We Serve',
@@ -1997,6 +2065,7 @@ const translations = {
     nav_areas: 'Liefergebiete',
     nav_blog: 'Blog',
     nav_imprint: 'Impressum',
+    nav_private_label: 'Private Label',
 
     // Blog
     blog_title: 'Wissen für Lebensmittelbetriebe',
@@ -2306,6 +2375,35 @@ const translations = {
     tt_for_catering_body: 'Große Mengen, pünktlich geliefert – für jedes Event.',
     tt_cta_title: 'Muster und Großhandelspreise anfragen',
     tt_cta_body: 'Teilen Sie uns mit, welche Mengen Sie benötigen und in welchem Bereich Sie tätig sind – unser Vertriebsteam meldet sich mit Preisen und Mindestbestellungen.',
+    // Private-Label-Seite (/private-label). Nur Tortillas; siehe Notiz in sq.
+    pl_seo_title: 'Private-Label-Tortillas unter Ihrer Marke | Gerti Foods',
+    pl_meta: 'Frische Tortillas aus unserer ISO-22000-Fabrik in Prizren, verpackt unter Ihrer Marke. Sie wählen Größe und Gewicht, wir helfen beim Design. Angebot anfragen.',
+    pl_eyebrow: 'Private Label',
+    pl_title: 'Unsere Tortillas, Ihre Marke',
+    pl_intro: 'Sie haben eine eigene Marke und möchten Tortillas ins Sortiment aufnehmen? Wir produzieren sie in unserer Fabrik in Prizren und verpacken sie mit Ihrem Namen, Ihrem Logo und Ihren Farben. Größe und Gewicht bestimmen Sie, beim Verpackungsdesign helfen wir Ihnen.',
+    pl_cta_quote: 'Angebot anfragen',
+    pl_cta_tortillas: 'Tortillas ansehen',
+    pl_modal_products: 'Tortillas unter eigener Marke (Private Label)',
+    pl_pack_alt: 'Tortilla-Packung mit Platz für Ihre Marke',
+    pl_pack_brand: 'IHRE MARKE',
+    pl_pack_product: 'TORTILLAS',
+    pl_choose_title: 'Sie wählen, wir produzieren',
+    pl_choose_brand: 'Ihre Marke auf der Packung',
+    pl_choose_brand_body: 'Ihre Tortillas kommen mit Ihrem Namen, Logo und Ihren Farben in den Handel – als Ihr eigenes Produkt.',
+    pl_choose_size: 'Größe und Gewicht',
+    pl_choose_size_body: 'Sie bestimmen die Größe der Tortilla und das Gewicht der Packung, passend zu Ihren Kunden.',
+    pl_choose_design: 'Hilfe beim Design',
+    pl_choose_design_body: 'Unser Team hilft Ihnen, das Verpackungsdesign druckfertig vorzubereiten.',
+    pl_band: 'Ihre Marke, unsere Qualität: frische Tortillas aus derselben Fabrik in Prizren, zertifiziert nach ISO 22000.',
+    pl_steps_title: 'So beginnt die Zusammenarbeit',
+    pl_steps_intro: 'Gute Zusammenarbeit beginnt mit klarer Kommunikation. Sagen Sie uns, was Sie brauchen, und wir melden uns mit einem Angebot.',
+    pl_step_1: 'Ihr Bedarf',
+    pl_step_1_body: 'Größe, Gewicht und Menge der Tortillas für Ihre Marke.',
+    pl_step_2: 'Die Verpackung',
+    pl_step_2_body: 'Sie bringen die Marke mit, wir helfen Ihnen, daraus eine druckfertige Verpackung zu machen.',
+    pl_step_3: 'Die Produktion',
+    pl_step_3_body: 'Ihre Tortillas werden in unserer Fabrik in Prizren hergestellt und unter Ihrer Marke verpackt.',
+    pl_factory_alt: 'Die Fabrik von Gerti Foods in Prizren',
 
     // Areas we serve
     areas_title: 'Liefergebiete',

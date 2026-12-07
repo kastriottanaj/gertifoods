@@ -196,6 +196,7 @@ class SampleRequest(models.Model):
         ('supply_tirane', 'Furnizim: Tiranë'),
         ('area_france', 'Area: France'),
         ('area_uk', 'Area: United Kingdom'),
+        ('private_label', 'Private Label Page'),
         ('other', 'Other'),
     ]
 
