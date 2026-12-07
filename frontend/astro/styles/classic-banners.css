@@ -74,20 +74,17 @@
 
 /* /about from 769 to 1199px, the same fix as /products above. Its banner is
    a fixed 340px, sized for Albanian on desktop: in German at 769-900px the
-   text reached the bottom and the contact line was cut off entirely, and in
-   English at 769-834px the logo badge touched the H1. The banner now grows
-   with its content (340px staying the minimum), the text starts 52px down,
-   and the bottom padding keeps the contact line 17px above the facts card,
-   which overlaps the banner's last 25px, as on desktop. */
+   text reached the bottom and the contact line was cut off entirely. So here
+   the banner grows with its content, 340px staying the minimum.
+
+   Since 2026-12-07 the banner has no buttons and its text is centred, as on
+   desktop (App.css). Centred, the H1 starts 25px below the bottom of the
+   logo badge in every language; before, the text began 52px down because
+   the badge touched the English H1 at 769-834px. */
 @media (min-width: 769px) and (max-width: 1199px) {
   .app .about-hero {
     height: auto;
     min-height: 340px;
-    padding-bottom: 42px;
-  }
-
-  .app .about-hero-content {
-    padding-top: 52px;
   }
 }
 

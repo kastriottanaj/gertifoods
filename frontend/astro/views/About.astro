@@ -30,17 +30,17 @@ const p = (path) => localePath(lang, path);
   appClass=" about-landing-app"
 >
   <div class="about-page about-showcase">
+    {/* The banner as on the old Karrota site (2026-12-07): an all-white
+        title and no buttons. Booking is still in the header (in its menu
+        below 1260px) and, from 769px, in the red band at the bottom; phones
+        keep their call/WhatsApp bar. The contact line keeps the phone. */}
     <section class="about-hero">
       <img src={heroImage.src} width={heroImage.width} height={heroImage.height} alt={t('about_hero_alt')} class="about-hero-image" fetchpriority="high" />
       <div class="about-hero-shade"></div>
       <BannerSwoosh />
       <div class="about-hero-content">
-        <h1>{t('about_hero_line_1')}<br />{t('about_hero_line_2')} <strong>{t('about_hero_audience')}</strong></h1>
+        <h1>{t('about_hero_line_1')}<br />{t('about_hero_line_2')} {t('about_hero_audience')}</h1>
         <p><LinkedText text={t('about_hero_body')} lang={lang} /></p>
-        <div class="about-hero-actions">
-          <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">{t('footer_book_meeting')}</a>
-          <a href={p('/products')}>{t('about_see_products')}</a>
-        </div>
         <div class="about-contact-line">
           <a href="tel:+38349111150">☎ &nbsp; +383 49 111 150</a><span>•</span><span>⌖ &nbsp; {t('about_based_prizren')}</span><span>•</span><span>{t('about_serving_kosovo')}</span>
         </div>

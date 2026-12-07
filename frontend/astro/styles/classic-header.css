@@ -246,14 +246,18 @@
      within 38px of the bottom, inside the curve's 48px strip). The old
      heights stay as the minimum, so the Albanian pages look the same, and
      the bottom padding keeps every language clear of the curve. */
+  /* /about since 2026-12-07: no buttons, and the text is centred (App.css)
+     between the badge, which hangs 26px into the banner, and the bottom
+     padding. The text's own 10px keeps it clear of the badge even if it
+     ever fills the banner. */
   .app .about-hero {
     height: auto;
     min-height: 400px; /* App.css 378 + 22 */
-    padding-bottom: 56px;
+    padding: 26px 0 56px;
   }
 
   .app .about-hero-content {
-    padding-top: 46px; /* App.css 24 + 22 */
+    padding-top: 10px;
   }
 
   .app .products-hero {
