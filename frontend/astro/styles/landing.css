@@ -39,7 +39,7 @@
 .lp-logo img { display: block; width: auto; height: 54px; }
 .lp-nav { grid-column: 1; grid-row: 1; justify-self: start; display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 500; }
 .lp-nav > a, .lp-nav-drop summary { white-space: nowrap; }
-.lp-nav > a:hover, .lp-nav-drop summary:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.lp-nav > a:hover, .lp-nav-drop summary:hover, .lp-header-link:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .lp-nav-drop { position: relative; }
 .lp-nav-drop summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 3px; }
 .lp-nav-drop summary::-webkit-details-marker { display: none; }
@@ -52,6 +52,10 @@
 .lp-nav-drop > div a { padding: 9px 10px; border-radius: 6px; font-weight: 500; }
 .lp-nav-drop > div a:hover { background: var(--soft); }
 .lp-header-end { grid-column: 3; grid-row: 1; justify-self: end; display: flex; align-items: center; gap: 16px; }
+/* Private Label (2026-12-07): looks like the links on the left, but sits
+   here because the left half had no room for a fifth link (widths at the
+   max-width: 1099px rule). */
+.lp-header-link { font-size: 14px; font-weight: 500; white-space: nowrap; }
 .lp-lang { position: relative; font-size: 14px; font-weight: 600; }
 .lp-lang summary { list-style: none; cursor: pointer; padding: 8px 6px; display: flex; align-items: center; gap: 4px; }
 .lp-lang summary::-webkit-details-marker { display: none; }
@@ -77,7 +81,7 @@
    The other links went 600 -> 500 so the bold one shows, and the dropdown's
    first entry (the hub) is no longer bold on every page, or a segment page
    would show two bold entries. It is still bold on the hub itself. */
-.lp-nav > a[aria-current], .lp-nav-drop summary[aria-current], .lp-nav-drop > div a[aria-current], .lp-menu nav a[aria-current] { font-weight: 700; }
+.lp-nav > a[aria-current], .lp-nav-drop summary[aria-current], .lp-nav-drop > div a[aria-current], .lp-header-link[aria-current], .lp-menu nav a[aria-current] { font-weight: 700; }
 
 /* Hero typography (each page positions its own photo) */
 .lp-hero { position: relative; overflow: hidden; display: flex; align-items: center; color: #fff; background: #1d1713; }
@@ -196,15 +200,23 @@
 .lp-callbar { display: none; }
 
 /* The header folds its links into the menu below 1100px. In the classic
-   layout each side of the logo badge gets only half the bar, and the links
-   must stay on one line. Measured single-line widths (headless Chrome,
-   2026-11-08), links | language + CTA: Albanian 426 | 238, German 413 | 335,
-   English 403 | 268. With the 144px badge, two 20px gaps and the 48px page
-   margin, Albanian needs 1084px. Below that the links wrapped onto two lines
-   (≈960–1099px) or pushed the badge off centre. Language moves to the left
-   of the badge, the menu to the right. */
+   layout each side of the logo badge gets half of what the 144px badge, two
+   20px gaps and the 48px page margin leave: 434px at 1100px, 498px from
+   1228px. Everything must stay on one line.
+
+   Widest of the 24 pages, measured 2026-12-07 in DM Sans (headless Chrome),
+   links | Private Label + language + CTA:
+     Albanian 417.5 | 314.8, German 407 | 374.7, English 397.2 | 348.9.
+   So Albanian's links need 1067px, and German's right half has 59px to
+   spare at 1100px. A fifth link on the left (Private Label, about 107px with
+   its gap) would not fit even in 498px.
+
+   Before the fold moved here (2026-11-08), the links wrapped onto two lines
+   at ≈960–1099px or pushed the badge off centre. Folded, language moves to
+   the left of the badge and the menu to the right, with Private Label inside
+   it. */
 @media (max-width: 1099px) {
-  .lp-nav, .lp-header-cta { display: none; }
+  .lp-nav, .lp-header-cta, .lp-header-link { display: none; }
   .lp-menu { display: block; }
   .lp-header-end { grid-column: 1; justify-self: start; }
   /* The picker now sits at the left edge, so its panel opens rightwards;

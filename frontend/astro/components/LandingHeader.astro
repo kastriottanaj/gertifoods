@@ -15,6 +15,12 @@
 // red scalloped bar, logo in a white badge in the middle, links on the left,
 // language and the call to action on the right. The links, the CTA and what
 // they do are unchanged.
+//
+// Private Label (2026-12-07) sits on the right, before the language, not as
+// a fifth link on the left as in the site header: the left half had no room.
+// Albanian would need about 523px, and each side of the badge gets 498px at
+// most. Widths are in landing.css, at the max-width: 1099px rule. On phones it
+// is in the menu, before the call to action.
 import {
   useTranslations,
   localePath,
@@ -64,6 +70,7 @@ const SEGMENTS = supplySegments.map((s) => [
       <a href={p('/about')} aria-current={current('/about')}>{t('nav_about')}</a>
     </nav>
     <div class="lp-header-end">
+      <a href={p('/private-label')} class="lp-header-link" aria-current={current('/private-label')}>{t('nav_private_label')}</a>
       <details class={`lp-lang${langStyle === 'name' ? ' lp-lang-boxed' : ''}`}>
         <summary>{langLabel} <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></summary>
         <div>
@@ -81,6 +88,7 @@ const SEGMENTS = supplySegments.map((s) => [
         <a href={p('/furnizim')} aria-current={current('/furnizim')}>{t('footer_col_business')}</a>
         <a href={p('/areas')} aria-current={current('/areas')}>{t('lp_nav_areas')}</a>
         <a href={p('/about')} aria-current={current('/about')}>{t('nav_about')}</a>
+        <a href={p('/private-label')} aria-current={current('/private-label')}>{t('nav_private_label')}</a>
         <button type="button" class="lp-btn lp-btn-red" data-open-modal="sample">{ctaLabel}</button>
       </nav>
     </details>
