@@ -1,16 +1,18 @@
 ---
-// The desktop navbar's links, split into two halves so the homepage's classic
-// header can put the logo badge between them.
+// The desktop navbar's links, split into two halves so the classic header
+// can put the logo badge between them.
 //
-//   part="start": Products, About, Blog, Areas dropdown, Imprint
-//   part="end":   booking button, language switcher
+//   part="start": Products, About, Blog, Areas dropdown, Private Label
+//   part="end":   Imprint, booking button, language switcher
 //
-// Imprint sits in the first half so that both halves fit their 508px side
-// of the classic header in every language. German's long "Kostenloses Meeting
-// buchen" button made the right half 77px too wide when Imprint was there,
-// which pushed the logo badge off centre. (Since 2026-11-22 the button no
-// longer says "free" in any language — "Meeting buchen" — so the halves have
-// more slack than the figures here and in App.css describe.)
+// Both halves must fit their 508px side of the classic header in every
+// language, or the logo badge slides off centre (widths in
+// classic-header.css). Private Label (2026-12-07) did not fit on the right:
+// German came out 2.3px too wide on its own page, where the link is bold.
+// So it took Imprint's place beside the badge, and Imprint went back to the
+// right half. It sat there until German's "Kostenloses Meeting buchen" button
+// pushed it out; since 2026-11-22 that button says "Meeting buchen", and
+// German's right half with Imprint is 498px.
 //
 // The default header renders both halves back to back inside one
 // .navbar-links, which produces exactly the DOM it had before the split.
@@ -61,12 +63,13 @@ const current = (path, options) => navCurrent(Astro.url, path, options);
         ))}
       </div>
     </div>
-    <a href={p('/imprint')} aria-current={current('/imprint')}>{t('nav_imprint')}</a>
+    <a href={p('/private-label')} aria-current={current('/private-label')}>{t('nav_private_label')}</a>
   </>
 )}
 
 {part === 'end' && (
   <>
+    <a href={p('/imprint')} aria-current={current('/imprint')}>{t('nav_imprint')}</a>
     <a href={calendlyUrl} target="_blank" rel="noopener noreferrer" class="navbar-book-btn">
       {t('footer_book_meeting')}
     </a>

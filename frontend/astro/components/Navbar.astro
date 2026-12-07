@@ -116,6 +116,7 @@ const current = (path, options) => navCurrent(Astro.url, path, options);
       </div>
     </div>
 
+    <a href={p('/private-label')} aria-current={current('/private-label')}>{t('nav_private_label')}</a>
     <a href={p('/imprint')} aria-current={current('/imprint')}>{t('nav_imprint')}</a>
 
     <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" class="navbar-book-btn">
