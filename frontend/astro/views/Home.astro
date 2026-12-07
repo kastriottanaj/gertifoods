@@ -178,18 +178,27 @@ const messages = islandMessages(lang);
 
     {/* Tortilla varieties (2026-11-25): straight after the banner, so the
         first thing below it says "tortillas" (company change list: a visitor
-        must see at once that Gerti makes tortillas). Names and lines are the
-        tortilla page's own tt_variant_* keys; the photos stay near their own
-        small size. */}
+        must see at once that Gerti makes tortillas). Since 2026-12-07 they
+        are the old Karrota site's product cards: an intro line under the
+        heading, then photo, title, text and a pill on each card. All the
+        copy is the tortilla page's own (tt_intro, tt_variant_*), and every
+        card still links to that page, which is what the pill says. */}
     <section class="home-tortilla-band">
       <div class="home-tortilla-band-inner">
         <h2 class="home-tortilla-band-title">{t('home_tortilla_band_title')}</h2>
+        <p class="home-tortilla-band-intro">{t('tt_intro')}</p>
         <div class="home-tortilla-band-grid">
           {TORTILLA_VARIANTS.map(([key, img]) => (
             <a href={p('/products/tortilla')} class="home-tortilla-variant">
               <img src={img.src} width={img.width} height={img.height} alt={t(`tt_variant_${key}_alt`)} loading="lazy" decoding="async" />
               <h3>{t(`tt_variant_${key}`)}</h3>
               <p>{t(`tt_variant_${key}_body`)}</p>
+              <span class="home-tortilla-variant-cta">
+                {t('tt_variant_more')}
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="currentColor" d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                </svg>
+              </span>
             </a>
           ))}
         </div>

@@ -314,8 +314,16 @@
 }
 
 /* ---- Tortilla varieties band (2026-11-25): right under the hero, on the
-   page background the hero curve already uses. Four tiles at the photos'
-   own small size (about 170x80); two per row on phones. ---- */
+   page background the hero curve already uses. Since 2026-12-07 it is the
+   old Karrota site's product card row: four cards across the row, each
+   with the photo on top, a red title, grey text and a red outlined pill
+   (the same pill as the category cards further down). Tablets and phones
+   show two per row.
+
+   The photos are small (about 175x85, cropped from the tortilla mockup),
+   so they keep their own wide shape instead of the old site's tall product
+   shots, which would blow them up about three times. At 9:4 they come out
+   about 260x115 on desktop. ---- */
 .home-classic-app .home-tortilla-band {
   padding: 36px 20px 12px;
   text-align: center;
@@ -327,71 +335,121 @@
 }
 
 .home-classic-app .home-tortilla-band-title {
-  margin: 0 0 22px;
+  margin: 0 0 10px;
   color: var(--primary);
   font-size: 1.75rem;
   font-weight: 800;
 }
 
+.home-classic-app .home-tortilla-band-intro {
+  max-width: 640px;
+  margin: 0 auto 28px;
+  color: #666;
+  line-height: 1.55;
+}
+
 .home-classic-app .home-tortilla-band-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 230px));
-  justify-content: center;
-  gap: 18px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
 }
 
 .home-classic-app .home-tortilla-variant {
-  display: block;
-  padding: 14px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
   background: #fff;
   border: 1px solid #e3e1dd;
-  border-radius: 10px;
+  border-radius: 6px;
   color: inherit;
   text-decoration: none;
-  transition: box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .home-classic-app .home-tortilla-variant:hover {
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
 }
 
 .home-classic-app .home-tortilla-variant img {
   display: block;
   width: 100%;
-  max-width: 180px;
   height: auto;
-  /* One frame for all four: the plain photo is a little taller and has a
-     pale strip along its top edge, so crop from the bottom up and the
-     titles line up. */
-  aspect-ratio: 17 / 8;
+  /* One frame for all four. The plain photo is a little taller and has a
+     pale strip along its top edge (the mockup's own UI). Cropping from the
+     bottom up at 9:4 takes the strip off and lines the titles up. */
+  aspect-ratio: 9 / 4;
   object-fit: cover;
   object-position: center bottom;
-  margin: 0 auto 12px;
-  border-radius: 6px;
 }
 
 .home-classic-app .home-tortilla-variant h3 {
-  margin: 0 0 4px;
+  margin: 18px 16px 6px;
   color: var(--primary);
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   font-weight: 700;
 }
 
 .home-classic-app .home-tortilla-variant p {
-  margin: 0;
+  margin: 0 16px 18px;
   color: #666;
-  font-size: 0.86rem;
-  line-height: 1.45;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* margin-top: auto keeps the pills of a row level, whatever the length of
+   the text above them. */
+.home-classic-app .home-tortilla-variant-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: auto 16px 20px;
+  padding: 7px 20px;
+  border: 1.5px solid var(--primary);
+  border-radius: 999px;
+  color: var(--primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.home-classic-app .home-tortilla-variant-cta svg {
+  width: 15px;
+  height: 15px;
+}
+
+.home-classic-app .home-tortilla-variant:hover .home-tortilla-variant-cta {
+  background: var(--primary);
+  color: #fff;
 }
 
 .home-classic-app .home-tortilla-band-link {
   display: inline-block;
-  margin-top: 18px;
+  margin-top: 22px;
   color: var(--primary);
   font-weight: 700;
 }
 
+/* Below 960px four cards leave too little room for the pill, so two per
+   row, at most 300px each so the small photos don't stretch further. */
+@media (max-width: 959px) {
+  .home-classic-app .home-tortilla-band-grid {
+    grid-template-columns: repeat(2, minmax(0, 300px));
+    justify-content: center;
+  }
+}
+
+/* Phones: the cards use the page's own 16px margin (the band's extra 20px
+   left them too narrow), and the pill spans the card with a smaller arrow,
+   so "Mëso më shumë" fits on one line from 360px up (about 8px to spare). */
 @media (max-width: 700px) {
+  .home-classic-app .home-tortilla-band {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
   .home-classic-app .home-tortilla-band-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
@@ -399,6 +457,42 @@
 
   .home-classic-app .home-tortilla-band-title {
     font-size: 1.4rem;
+  }
+
+  .home-classic-app .home-tortilla-band-intro {
+    margin-bottom: 22px;
+    font-size: 0.95rem;
+  }
+
+  .home-classic-app .home-tortilla-variant h3 {
+    margin: 12px 10px 4px;
+    font-size: 1rem;
+  }
+
+  .home-classic-app .home-tortilla-variant p {
+    margin: 0 10px 12px;
+    font-size: 0.84rem;
+  }
+
+  .home-classic-app .home-tortilla-variant-cta {
+    align-self: stretch;
+    gap: 3px;
+    margin: auto 10px 14px;
+    padding: 6px;
+    font-size: 0.78rem;
+  }
+
+  .home-classic-app .home-tortilla-variant-cta svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+/* Very small phones (an iPhone mini or SE with Display Zoom is 320px wide):
+   the label without the arrow, so it still fits on one line. */
+@media (max-width: 359px) {
+  .home-classic-app .home-tortilla-variant-cta svg {
+    display: none;
   }
 }
 
