@@ -11,7 +11,11 @@ import { useTranslations, localePath } from '../lib/i18n.js';
 // Tortillas, not bread rolls (2026-11-29, Kastriot): the /products and
 // imprint banner photo. The CMO asked for no bread framing.
 import heroImage from '../../src/assets/products-hero-tortillas.webp';
-import storyImage from '../../src/assets/bakery-interior.webp';
+// The story photo is Gerti's own photo of the factory in Prizren (also on
+// /private-label and in the lead popup), not the bakery-shop stock photo it
+// was until 2026-12-08: the old Karrota site shows the Gerti building here.
+import storyImage from '../../src/assets/gerti-foods-factory-prizren.webp';
+import bakeryImage from '../../src/assets/bakery-interior.webp';
 import pieImage from '../../src/assets/products/Pie.webp';
 import tortillaImage from '../../src/assets/tortilla/plain.webp';
 
@@ -59,6 +63,9 @@ const p = (path) => localePath(lang, path);
       <article><i>▱</i><div><h3>{t('about_benefit_supply')}</h3><p>{t('about_benefit_supply_body')}</p></div></article>
     </section>
 
+    {/* The story as on the old Karrota site (2026-12-08): a big red heading
+        and the text on the left, a large photo on the right, and "why
+        businesses choose us" as a row of three below them. */}
     <section class="about-story-grid">
       <div class="about-story-copy">
         <h2>{t('about_story_heading')}</h2>
@@ -66,7 +73,9 @@ const p = (path) => localePath(lang, path);
         <p>{t('about_story_body_2')}</p>
         <ul><li>{t('about_story_point_1')}</li><li>{t('about_story_point_2')}</li><li>{t('about_story_point_3')}</li></ul>
       </div>
-      <img src={storyImage.src} width={storyImage.width} height={storyImage.height} alt={t('about_story_image_alt')} loading="lazy" />
+      <div class="about-story-photo">
+        <img src={storyImage.src} width={storyImage.width} height={storyImage.height} alt={t('about_story_image_alt')} loading="lazy" decoding="async" />
+      </div>
       <div class="about-choose">
         <h2>{t('about_choose_title')}</h2>
         <article><i>◎</i><div><b>{t('about_choose_local')}</b><p>{t('about_choose_local_body')}</p></div></article>
@@ -88,7 +97,7 @@ const p = (path) => localePath(lang, path);
         <div class="about-solution-cards">
           <article><img src={pieImage.src} width={pieImage.width} height={pieImage.height} alt={t('img_alt_pie_pack')} loading="lazy" decoding="async" /><b>{t('about_solution_pies')}</b><p>{t('about_solution_pies_body')}</p><a href={p('/products')}>{t('about_view_products')} →</a></article>
           <article><img src={tortillaImage.src} width={tortillaImage.width} height={tortillaImage.height} alt={t('category_tortilla_alt')} loading="lazy" decoding="async" /><b>{t('about_solution_tortillas')}</b><p>{t('about_solution_tortillas_body')}</p><a href={p('/products')}>{t('about_view_products')} →</a></article>
-          <article><img src={storyImage.src} width={storyImage.width} height={storyImage.height} alt={t('img_alt_bakery_interior')} loading="lazy" decoding="async" /><b>{t('about_solution_service')}</b><p>{t('about_solution_service_body')}</p><a href={p('/areas')}>{t('about_view_areas')} →</a></article>
+          <article><img src={bakeryImage.src} width={bakeryImage.width} height={bakeryImage.height} alt={t('img_alt_bakery_interior')} loading="lazy" decoding="async" /><b>{t('about_solution_service')}</b><p>{t('about_solution_service_body')}</p><a href={p('/areas')}>{t('about_view_areas')} →</a></article>
         </div>
       </div>
     </section>
