@@ -59,12 +59,13 @@
 
 /* Each side column is (1200 - 144 badge - 2 × 20 gap) / 2 = 508px. If a side
    outgrows it, its 1fr track grows and the badge slides off centre, so
-   re-measure after changing any nav label. Measured 2026-12-07 when Private
-   Label joined the left half (headless Chrome, DM Sans, the widest case
-   with the current link bold, all 144 classic-header views at 1260 and
-   1440px), start | end: Albanian 499 | 474, German 434 | 498, English
-   453 | 463. The left gap went from 18px to 16px for that: at 18px
-   Albanian came within 1.5px of the limit. */
+   re-measure after changing any nav label. Measured 2026-12-08 when Recipes
+   joined the right half and its language buttons became SQ · EN · DE
+   (headless Chrome, DM Sans, the widest case with the current link bold,
+   all 180 classic-header views at 1260 and 1440px), start | end: Albanian
+   498.5 | 451.2, German 433.9 | 477, English 453.1 | 441.4. The left gap
+   went from 18px to 16px on 2026-12-07, when Private Label joined the left
+   half: at 18px Albanian came within 1.5px of the limit. */
 .navbar.navbar--classic .navbar-links--start {
   grid-column: 1;
   justify-self: start;

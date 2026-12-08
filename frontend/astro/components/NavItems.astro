@@ -3,7 +3,7 @@
 // can put the logo badge between them.
 //
 //   part="start": Products, About, Blog, Areas dropdown, Private Label
-//   part="end":   Imprint, booking button, language switcher
+//   part="end":   Recipes, Imprint, booking button, language switcher
 //
 // Both halves must fit their 508px side of the classic header in every
 // language, or the logo badge slides off centre (widths in
@@ -13,6 +13,14 @@
 // right half. It sat there until German's "Kostenloses Meeting buchen" button
 // pushed it out; since 2026-11-22 that button says "Meeting buchen", and
 // German's right half with Imprint is 498px.
+//
+// Recipes (2026-12-08) then fit neither half: the left is the Albanian
+// one at 499px, and with the language names spelled out the right needed
+// 543-569px. Kastriot chose to shorten the desktop switcher to SQ · EN · DE
+// (`compact`, 219px -> 127px; see LanguageSwitcher.astro) rather than take
+// Imprint off the bar. The old mockup's spot after Products would not fit
+// either: Private Label would have to move right, and German's right half
+// came out at 512px.
 //
 // The default header renders both halves back to back inside one
 // .navbar-links, which produces exactly the DOM it had before the split.
@@ -69,10 +77,11 @@ const current = (path, options) => navCurrent(Astro.url, path, options);
 
 {part === 'end' && (
   <>
+    <a href={p('/recetat')} aria-current={current('/recetat')}>{t('nav_recipes')}</a>
     <a href={p('/imprint')} aria-current={current('/imprint')}>{t('nav_imprint')}</a>
     <a href={calendlyUrl} target="_blank" rel="noopener noreferrer" class="navbar-book-btn">
       {t('footer_book_meeting')}
     </a>
-    <LanguageSwitcher lang={lang} />
+    <LanguageSwitcher lang={lang} compact />
   </>
 )}

@@ -15,9 +15,21 @@
 // <a class="lang-btn"> renders identically to <button class="lang-btn">: the
 // class sets background/border/font/colour explicitly, and index.css already
 // applies `text-decoration: none` to every anchor.
+//
+// `compact` (the desktop header's switcher since 2026-12-08) shows the codes
+// SQ · EN · DE instead of the names. Spelled out, the three links took 219px
+// of the header's right half, and "Recetat" did not fit beside them in any
+// language; Kastriot chose the codes over taking Impresum off the bar. The
+// name moves to the title: shown on hover, and read by screen readers after
+// the code. The accessible name stays the visible code, so a voice-control
+// "click DE" still finds the link. The phone menu has room and keeps the
+// names.
+//
+// Each link carries lang={code}: its label is in its own language
+// ("Deutsch" on an Albanian page), so screen readers use the right voice.
 import { SUPPORTED_LANGS, LANG_LABELS, alternatePath, normalizePath } from '../lib/i18n.js';
 
-const { lang } = Astro.props;
+const { lang, compact = false } = Astro.props;
 
 // This page's own address, so each button links to the same page in its own
 // language instead of resetting to the home page.
@@ -37,10 +49,12 @@ const currentPath = normalizePath(Astro.url.pathname);
         href={alternatePath(code, currentPath)}
         class={`lang-btn ${code === lang ? 'lang-btn-active' : ''}`}
         hreflang={code}
+        lang={code}
+        title={compact ? LANG_LABELS[code] : undefined}
         aria-current={code === lang ? 'true' : undefined}
         data-lang-choice={code}
       >
-        {LANG_LABELS[code]}
+        {compact ? code.toUpperCase() : LANG_LABELS[code]}
       </a>
     ))
   }
