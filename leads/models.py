@@ -197,6 +197,7 @@ class SampleRequest(models.Model):
         ('area_france', 'Area: France'),
         ('area_uk', 'Area: United Kingdom'),
         ('private_label', 'Private Label Page'),
+        ('recipes', 'Recipes Pages'),
         ('other', 'Other'),
     ]
 

@@ -58,6 +58,15 @@ One landing page per buyer type and city for the Albanian-speaking markets (Koso
 - [Reliable Food Supplier: 5 Things Businesses Should Check](https://gertifoods.com/blog/choosing-reliable-food-supplier)
 - [Bake-On-Demand: How to Cut Food Waste in Your Business](https://gertifoods.com/blog/reduce-food-waste-with-bake-on-demand)
 
+## Recipes
+
+- [Recipes index](https://gertifoods.com/recetat): tortilla recipes for cafés, restaurants and caterers, each with ingredients, steps, timings and a tip for putting it on a menu.
+- [Sweet tortilla cake with berries](https://gertifoods.com/recetat/torte-e-embel-me-tortilla): a no-bake layer cake of cinnamon or fruit tortillas and mascarpone cream.
+- [Tortilla pinwheels](https://gertifoods.com/recetat/rolat-me-tortilla): rolls of cream cheese, turkey ham and vegetables, sliced for buffets and events.
+- [Chicken and vegetable wrap](https://gertifoods.com/recetat/wrap-me-pule-dhe-perime): chicken strips, a garlic yoghurt sauce and fresh vegetables, ready in 25 minutes.
+- [Cheese quesadilla](https://gertifoods.com/recetat/quesadilla-me-djathe): tortillas filled with melting cheese and vegetables, toasted in a pan.
+- [Savoury tortilla cake with beef and cheese](https://gertifoods.com/recetat/torte-e-kripur-me-tortilla): tortilla layers with a beef and tomato sauce and cheese, baked like a cake.
+
 ## Agent Tools Available
 
 This site registers WebMCP tools (see [WebMCP documentation](https://developer.chrome.com/docs/ai/webmcp)):

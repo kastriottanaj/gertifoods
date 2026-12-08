@@ -9,6 +9,7 @@ import { getProducts } from '../lib/products.js';
 import { blogPosts } from '../../src/data/blogPosts.js';
 import { areas } from '../../src/data/areas.js';
 import { supplySegments } from '../../src/data/supply.js';
+import { recipes } from '../../src/data/recipes/index.js';
 
 const LANG = 'en';
 
@@ -21,6 +22,7 @@ export async function GET({ site }) {
     blogPosts,
     areas,
     supplySegments,
+    recipes,
   });
   return new Response(body, {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },

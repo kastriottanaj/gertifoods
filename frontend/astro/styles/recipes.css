@@ -1,0 +1,218 @@
+/* ==========================================================================
+   Recipes (/recetat and /recetat/<slug>), 2026-12-08: Recipes.astro,
+   RecipeDetail.astro and components/RecipeCard.astro. Everything is scoped
+   under .rc; the photo banner is PageBanner's (page-banner.css), and only
+   the text inside it is styled here.
+
+   The index follows the old Karrota site's "Recetat" page: a red-outlined
+   search pill and a "filter by categories" list on the left, the recipe
+   photos in a grid on the right. The cards, headings and pills are the
+   site's classic ones (red titles, red outlined pills, white cards).
+   ========================================================================== */
+
+.rc { --red: #da2030; --red-dark: #b8162a; --ink: #1b1b1b; --muted: #666; --line: #e3e1dd; color: var(--ink); }
+/* :where() keeps the resets at zero weight, so the rules below win. */
+.rc :where(h1, h2, h3, p, ul, ol, dl, dd, fieldset) { margin: 0; }
+
+.rc-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.rc-h2 { font-size: 1.6rem; font-weight: 800; line-height: 1.2; color: var(--red); }
+
+/* Pills. On the red band the main button is white with red text. */
+.rc-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 24px; border: 1.5px solid transparent; border-radius: 999px; font-family: inherit; font-size: .95rem; font-weight: 700; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.rc-btn-primary { background: #fff; border-color: #fff; color: var(--red); }
+.rc-btn-primary:hover { background: #fdeced; border-color: #fdeced; }
+.rc-btn-outline { background: transparent; border-color: #fff; color: #fff; }
+.rc-btn-outline:hover { background: rgba(255, 255, 255, .14); }
+
+/* --------------------------------------------------------------------------
+   Banner text (inside PageBanner)
+
+   The width limits are the blog's (page-banner.css): 80% of the window less
+   24px keeps the text off the white curve at tablet widths.
+   -------------------------------------------------------------------------- */
+.page-banner .rc-hero { max-width: 640px; }
+.page-banner .rc-hero h1 { margin: 0 0 14px; font-size: clamp(2.4rem, 4.6vw, 3.6rem); font-weight: 800; line-height: 1.05; }
+.page-banner .rc-hero p { margin: 0; font-size: 1.08rem; line-height: 1.6; color: rgba(255, 255, 255, .9); }
+
+.page-banner .rc-breadcrumb { margin: 0 0 18px; font-size: .9rem; color: rgba(255, 255, 255, .78); }
+.page-banner .rc-breadcrumb a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.page-banner .rc-recipe-header { max-width: 760px; }
+.page-banner .rc-recipe-header h1 { margin: 0; font-size: clamp(2.1rem, 4.2vw, 3.3rem); font-weight: 800; line-height: 1.08; }
+.page-banner .rc-recipe-header > p { max-width: 640px; margin: 14px 0 0; font-size: 1.06rem; line-height: 1.6; color: rgba(255, 255, 255, .9); }
+
+/* Times and yield: small frosted tiles. */
+.rc-facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.rc-facts div { padding: 8px 14px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 10px; background: rgba(255, 255, 255, .1); }
+.rc-facts dt { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .78); }
+.rc-facts dd { margin: 2px 0 0; font-size: 1rem; font-weight: 700; color: #fff; white-space: nowrap; }
+
+@media (min-width: 769px) {
+  .page-banner .rc-hero { max-width: min(640px, calc(80vw - 44px)); }
+  .page-banner .rc-recipe-header { max-width: min(760px, calc(80vw - 44px)); }
+}
+
+/* --------------------------------------------------------------------------
+   Index: search and categories beside the grid
+   -------------------------------------------------------------------------- */
+.rc-browse { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 36px; align-items: start; }
+
+.rc-search { position: relative; }
+.rc-search svg { position: absolute; top: 50%; left: 16px; width: 18px; height: 18px; transform: translateY(-50%); fill: none; stroke: #8a8a8a; stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+.rc-search input { width: 100%; height: 46px; padding: 0 16px 0 44px; border: 1.5px solid var(--red); border-radius: 999px; background: #fff; font-family: inherit; font-size: .95rem; color: var(--ink); -webkit-appearance: none; appearance: none; }
+.rc-search input::placeholder { color: #8a8a8a; }
+.rc-search input:focus { outline: none; box-shadow: 0 0 0 3px rgba(218, 32, 48, .2); }
+
+.rc-categories { min-width: 0; margin-top: 30px; padding: 0; border: 0; }
+.rc-categories legend { margin-bottom: 12px; padding: 0; font-size: 1.2rem; font-weight: 800; color: var(--red); }
+.rc-categories label { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: .86rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #333; cursor: pointer; }
+.rc-categories input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--red); cursor: pointer; }
+.rc-categories small { font-size: .8rem; font-weight: 500; letter-spacing: 0; color: #888; }
+
+.rc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+
+/* Shown only when a search finds nothing. It stays in the page while empty
+   (padding and border off), so screen readers hear it when it fills. */
+.rc-empty { padding: 22px; border: 1px dashed #d6d3cf; border-radius: 8px; color: var(--muted); text-align: center; }
+.rc-empty:empty { padding: 0; border: 0; }
+
+/* --------------------------------------------------------------------------
+   Recipe card (RecipeCard.astro)
+   -------------------------------------------------------------------------- */
+.rc-card { position: relative; display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 6px; transition: transform .2s ease, box-shadow .2s ease; }
+/* display: flex would otherwise beat the hidden attribute the filter sets. */
+.rc-card[hidden] { display: none; }
+.rc-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0, 0, 0, .08); }
+.rc-card:has(a:focus-visible) { outline: 2px solid var(--red); outline-offset: 3px; }
+.rc-card img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.rc-card-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 16px 18px 20px; }
+/* The brand green, as the blog's category labels (6:1 on white). */
+.rc-card-category { font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #00723b; }
+.rc-card-title { margin-top: 6px; font-size: 1.15rem; font-weight: 700; line-height: 1.3; color: var(--red); }
+.rc-card-title a { color: inherit; text-decoration: none; }
+.rc-card-title a:focus-visible { outline: none; }
+/* The title's link covers the whole card. */
+.rc-card-title a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.rc-card-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 16px; font-size: .85rem; color: var(--muted); }
+.rc-card-meta span { display: inline-flex; align-items: center; gap: 5px; }
+.rc-card-meta svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+/* margin-top: auto keeps the pills of a row level. */
+.rc-card-cta { display: inline-flex; align-items: center; margin-top: auto; padding: 7px 18px; border: 1.5px solid var(--red); border-radius: 999px; font-size: .82rem; font-weight: 700; color: var(--red); transition: background .2s ease, color .2s ease; }
+.rc-card:hover .rc-card-cta { background: var(--red); color: #fff; }
+
+/* --------------------------------------------------------------------------
+   Recipe page: ingredients beside the steps
+   -------------------------------------------------------------------------- */
+.rc-recipe-body { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 32px 52px; align-items: start; }
+
+.rc-ingredients { padding: 26px 26px 18px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.rc-ingredients ul { margin-top: 14px; padding: 0; list-style: none; }
+.rc-ingredients li { position: relative; padding: 9px 0 9px 22px; border-top: 1px solid #efedea; font-size: .98rem; line-height: 1.45; }
+.rc-ingredients li:first-child { border-top: 0; }
+.rc-ingredients li::before { content: ''; position: absolute; top: 17px; left: 2px; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+
+.rc-steps { display: grid; gap: 18px; margin-top: 18px; padding: 0; list-style: none; }
+.rc-steps li { display: flex; align-items: flex-start; gap: 16px; }
+.rc-step-number { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--red); color: #fff; font-size: 15px; font-weight: 800; }
+.rc-steps p { padding-top: 6px; font-size: 1.02rem; line-height: 1.6; color: #333; }
+
+/* "For your menu": the business tip, with the link to the tortillas. */
+.rc-tip { margin-top: 30px; padding: 20px 24px; border-left: 4px solid var(--red); border-radius: 0 10px 10px 0; background: #fdeced; }
+.rc-tip-title { font-size: 1.1rem; font-weight: 800; color: var(--red); }
+.rc-tip p { margin-top: 6px; font-size: 1rem; line-height: 1.6; color: #333; }
+
+/* --------------------------------------------------------------------------
+   Quote band (both pages): the About page's red band, with pills
+   -------------------------------------------------------------------------- */
+.rc-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 40px; margin-top: 56px; padding: 34px 40px; border-radius: 12px; background: linear-gradient(100deg, #bd0716, #e31728); color: #fff; }
+.rc-cta-copy { flex: 1 1 420px; max-width: 640px; }
+.rc-cta h2 { font-size: 1.6rem; font-weight: 800; line-height: 1.2; color: #fff; }
+.rc-cta p { margin-top: 8px; font-size: 1rem; line-height: 1.55; color: rgba(255, 255, 255, .92); }
+.rc-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* --------------------------------------------------------------------------
+   Recipe page: more recipes
+   -------------------------------------------------------------------------- */
+.rc-more { margin-top: 56px; }
+.rc-grid-more { margin-top: 22px; }
+.rc-back { display: inline-block; margin-top: 26px; font-weight: 700; color: var(--red); }
+.rc-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* --------------------------------------------------------------------------
+   Tablets and small laptops
+   -------------------------------------------------------------------------- */
+@media (max-width: 1099px) {
+  .rc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .rc-grid-more { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rc-recipe-body { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 32px 36px; }
+}
+
+/* The search and the categories go above the grid, as on phones, so the
+   cards get the whole width. Beside a narrower sidebar at 769-1023px, the
+   English placeholder was cut short and German titles ran to three lines.
+   The categories become a row of chips, in normal case: in capitals with
+   letter-spacing they wrapped onto three rows in the fallback font and two
+   in DM Sans (Albanian, 390px), so the cards jumped when the font arrived
+   (layout shift 0.096). In normal case both fonts wrap alike. */
+@media (max-width: 1023px) {
+  .rc-browse { grid-template-columns: 1fr; gap: 24px; }
+  .rc-search { max-width: 420px; }
+  .rc-categories { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .rc-categories legend { margin-bottom: 10px; font-size: 1.05rem; }
+  .rc-categories label { gap: 8px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: .85rem; letter-spacing: 0; text-transform: none; }
+  .rc-categories label:has(input:checked) { border-color: var(--red); background: #fdeced; }
+}
+
+@media (max-width: 900px) {
+  .rc-recipe-body { grid-template-columns: 1fr; }
+}
+
+/* A recipe page on a tablet: the ingredients card spans the page, so its
+   list runs in two columns, without the dividers, which would otherwise
+   start the second column with a line. */
+@media (min-width: 600px) and (max-width: 900px) {
+  .rc-ingredients ul { columns: 2; column-gap: 40px; }
+  .rc-ingredients li { break-inside: avoid; padding: 6px 0 6px 22px; border-top: 0; }
+  .rc-ingredients li::before { top: 14px; }
+}
+
+/* --------------------------------------------------------------------------
+   Phones (≤768px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .page-banner .rc-hero h1 { font-size: 2.3rem; }
+  .page-banner .rc-hero p { font-size: 1rem; }
+  .page-banner .rc-recipe-header h1 { font-size: 2rem; }
+  .page-banner .rc-recipe-header > p { font-size: 1rem; }
+  .rc-facts { gap: 8px; margin-top: 18px; }
+  .rc-facts div { padding: 6px 11px; }
+
+  .rc-search { max-width: none; }
+  .rc-grid { gap: 14px; }
+
+  .rc-h2 { font-size: 1.4rem; }
+  .rc-ingredients { padding: 22px 20px 14px; }
+  .rc-steps li { gap: 13px; }
+  .rc-step-number { width: 32px; height: 32px; font-size: 14px; }
+  .rc-steps p { padding-top: 4px; font-size: 1rem; }
+  .rc-tip { padding: 18px 18px 18px 20px; }
+
+  .rc-cta { margin-top: 44px; padding: 28px 22px; }
+  .rc-cta h2 { font-size: 1.35rem; }
+  .rc-cta-actions { width: 100%; }
+  .rc-cta-actions .rc-btn { flex: 1 1 auto; min-height: 50px; }
+
+  /* More recipes: one per row, the photo on the left. */
+  .rc-more { margin-top: 44px; }
+  .rc-grid-more { grid-template-columns: 1fr; gap: 12px; }
+  .rc-grid-more .rc-card { flex-direction: row; }
+  .rc-grid-more .rc-card img { flex: none; width: 38%; height: auto; aspect-ratio: auto; align-self: stretch; }
+  .rc-grid-more .rc-card-body { padding: 12px 14px 14px; }
+  .rc-grid-more .rc-card-title { font-size: 1.02rem; }
+  .rc-grid-more .rc-card-meta { margin-bottom: 0; }
+  .rc-grid-more .rc-card-cta { display: none; }
+}
+
+@media (max-width: 559px) {
+  .rc-grid:not(.rc-grid-more) { grid-template-columns: 1fr; }
+}

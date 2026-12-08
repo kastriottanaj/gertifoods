@@ -20,6 +20,7 @@
 import { localePath } from './i18n.js';
 import { plainCopy } from './copyLinks.js';
 import { productCopy } from './productCopy.js';
+import { recipeTimes } from './recipes.js';
 
 /**
  * Builds the file for one language edition — the English one in practice, but
@@ -33,8 +34,9 @@ import { productCopy } from './productCopy.js';
  * @param {Array} args.blogPosts       src/data/blogPosts.js
  * @param {Array} args.areas           src/data/areas.js
  * @param {Array} args.supplySegments  src/data/supply.js
+ * @param {Array} args.recipes         src/data/recipes/index.js
  */
-export function buildLlmsFull({ origin, lang, t, products, blogPosts, areas, supplySegments = [] }) {
+export function buildLlmsFull({ origin, lang, t, products, blogPosts, areas, supplySegments = [], recipes = [] }) {
   const ORIGIN = origin.replace(/\/$/, '');
   // The address a language-neutral path is served at, absolute.
   const url = (l, path) => `${ORIGIN}${localePath(l, path)}`;
@@ -351,6 +353,33 @@ export function buildLlmsFull({ origin, lang, t, products, blogPosts, areas, sup
     for (const [sectionTitle, paragraphs] of tr.sections ?? []) {
       heading(4, sectionTitle);
       for (const p of paragraphs) para(p);
+    }
+  }
+
+  // --------------------------------------------------------------- recipes
+  // The /recetat pages, each recipe as its page prints it: the times and
+  // yield, the ingredients, the steps and the "for your menu" tip.
+  if (recipes.length) {
+    heading(2, `${text('recipes_title') ?? 'Recipes'} (${url(lang, '/recetat')})`);
+    para(text('recipes_intro'));
+    for (const recipe of recipes) {
+      const tr = recipe.translations[lang] ?? recipe.translations.en ?? recipe.translations.sq;
+      if (!tr) continue;
+      heading(3, `${tr.title} (${url(lang, `/recetat/${recipe.slug}`)})`);
+      para(tr.description);
+      const facts = recipeTimes(recipe, t)
+        .map(({ label, value }) => `${label}: ${value}`)
+        .concat(`${t('recipe_yield')}: ${tr.yield}`);
+      // The page keeps each number with its unit; plain text needs no such care.
+      para(facts.join(' · ').replace(/\u00a0/g, ' '));
+      heading(4, t('recipe_ingredients'));
+      tr.ingredients.forEach((item) => line(`- ${item}`));
+      line();
+      heading(4, t('recipe_steps'));
+      tr.steps.forEach((step, index) => line(`${index + 1}. ${step}`));
+      line();
+      heading(4, t('recipe_tip_title'));
+      para(tr.tip);
     }
   }
 

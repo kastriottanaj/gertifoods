@@ -1,0 +1,178 @@
+---
+// Recipes index (/recetat), added 2026-12-08 from the old Karrota site's
+// "Recetat" page in the mockup Kastriot sent: a photo banner with the title
+// and a short intro, then a search box and a "filter by categories" list
+// (with counts) beside a grid of recipe photos. The mockup's pizza banner is
+// not used: Gerti does not make pizza.
+//
+// Five tortilla recipes (Kastriot's choice), each with its own page
+// (RecipeDetail.astro). The search and the filter run in the browser over
+// the cards already on the page; without JavaScript every recipe is shown.
+//
+// The quote button opens the site's sample/offer modal with the lead source
+// `recipes` and "Tortilla" in the products field.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import RecipeCard from '../components/RecipeCard.astro';
+import ModalHost from '../islands/ModalHost.jsx';
+import { islandMessages } from '../lib/islandMessages.js';
+import { useTranslations, localePath } from '../lib/i18n.js';
+import { breadcrumbSchema, jsonLd } from '../lib/schema.js';
+import { recipes, RECIPE_CATEGORIES } from '../../src/data/recipes/index.js';
+import { recipesHero } from '../lib/recipeImages.js';
+import '../styles/recipes.css';
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const p = (path) => localePath(lang, path);
+const absolute = (path) => new URL(p(path), Astro.site).href;
+
+const categories = RECIPE_CATEGORIES.map((key) => ({
+  key,
+  label: t(`recipes_category_${key}`),
+  count: recipes.filter((recipe) => recipe.category === key).length,
+}));
+
+// The recipe pages as a list (Google's "summary page" for recipes), and the
+// trail Home > Recipes.
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ItemList',
+      itemListElement: recipes.map((recipe, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        url: absolute(`/recetat/${recipe.slug}`),
+      })),
+    },
+    breadcrumbSchema([
+      { name: t('footer_home'), url: absolute('/') },
+      { name: t('recipes_title') },
+    ]),
+  ],
+};
+---
+
+<BaseLayout
+  title={t('recipes_seo_title')}
+  description={t('recipes_meta')}
+  lang={lang}
+  brandSuffix={false}
+  appClass=" rc-app"
+>
+  <script
+    slot="head"
+    type="application/ld+json"
+    is:inline
+    set:html={jsonLd(schema)}
+  />
+
+  <div class="rc">
+    <PageBanner image={recipesHero}>
+      <header class="rc-hero">
+        <h1>{t('recipes_title')}</h1>
+        <p>{t('recipes_intro')}</p>
+      </header>
+    </PageBanner>
+
+    <section class="rc-browse" aria-label={t('recipes_title')}>
+      <div class="rc-filters">
+        <form class="rc-search" role="search" data-recipe-search>
+          <label for="rc-search-input" class="rc-sr-only">{t('recipes_search_label')}</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5L20 20" /></svg>
+          <input id="rc-search-input" type="search" placeholder={t('recipes_search_placeholder')} autocomplete="off" />
+        </form>
+        <fieldset class="rc-categories" data-recipe-categories>
+          <legend>{t('recipes_filter_title')}</legend>
+          <label><input type="checkbox" value="all" checked /> <span>{t('recipes_filter_all')}</span> <small>({recipes.length})</small></label>
+          {categories.map(({ key, label, count }) => (
+            <label><input type="checkbox" value={key} /> <span>{label}</span> <small>({count})</small></label>
+          ))}
+        </fieldset>
+      </div>
+
+      <div class="rc-results">
+        <div class="rc-grid" data-recipe-grid>
+          {recipes.map((recipe, index) => (
+            <RecipeCard recipe={recipe} lang={lang} eager={index < 3} />
+          ))}
+        </div>
+        {/* Empty until a search finds nothing; a live region, so a screen
+            reader hears it when it appears. */}
+        <p class="rc-empty" role="status" data-recipe-empty data-message={t('recipes_no_results')}></p>
+      </div>
+    </section>
+
+    <section class="rc-cta">
+      <div class="rc-cta-copy">
+        <h2>{t('recipes_cta_title')}</h2>
+        <p>{t('recipes_cta_body')}</p>
+      </div>
+      <div class="rc-cta-actions">
+        <button type="button" class="rc-btn rc-btn-primary" data-open-modal="sample" data-modal-products={t('recipes_modal_products')}>{t('recipes_cta_quote')}</button>
+        <a href={p('/products/tortilla')} class="rc-btn rc-btn-outline">{t('recipes_cta_tortillas')}</a>
+      </div>
+    </section>
+  </div>
+
+  <ModalHost client:load lang={lang} messages={islandMessages(lang)} sampleSource="recipes" closeOnSampleSuccess={true} />
+</BaseLayout>
+
+<script>
+  // The modal bridge every landing page has: the static buttons dispatch the
+  // event the ModalHost island listens for (the pending slot covers a click
+  // before it hydrates), and data-modal-products fills in the form's
+  // products field.
+  document.querySelectorAll<HTMLElement>('[data-open-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const name = btn.dataset.openModal;
+      const products = btn.dataset.modalProducts;
+      const detail = products ? { modal: name, products } : name;
+      (window as any).__gfPendingModal = detail;
+      window.dispatchEvent(new CustomEvent('gf:open-modal', { detail }));
+    });
+  });
+
+  // Search and category filter, over the cards already on the page. "All"
+  // and the categories behave like the mockup's checkboxes: ticking a
+  // category clears "All", and clearing the last category ticks it again.
+  const form = document.querySelector<HTMLFormElement>('[data-recipe-search]');
+  const input = form?.querySelector<HTMLInputElement>('input');
+  const boxes = [...document.querySelectorAll<HTMLInputElement>('[data-recipe-categories] input')];
+  const all = boxes.find((box) => box.value === 'all');
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-recipe-grid] .rc-card')];
+  const empty = document.querySelector<HTMLElement>('[data-recipe-empty]');
+
+  // The same folding as foldForSearch() in lib/recipes.js.
+  const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+  function apply() {
+    const words = fold(input?.value ?? '').split(/\s+/).filter(Boolean);
+    const chosen = new Set(boxes.filter((box) => box !== all && box.checked).map((box) => box.value));
+    let shown = 0;
+    for (const card of cards) {
+      const inCategory = !chosen.size || chosen.has(card.dataset.category ?? '');
+      const text = card.dataset.search ?? '';
+      const visible = inCategory && words.every((word) => text.includes(word));
+      card.hidden = !visible;
+      if (visible) shown += 1;
+    }
+    if (empty) empty.textContent = shown ? '' : (empty.dataset.message ?? '');
+  }
+
+  for (const box of boxes) {
+    box.addEventListener('change', () => {
+      if (box === all) {
+        if (all.checked) boxes.forEach((other) => { if (other !== all) other.checked = false; });
+        else all.checked = true;
+      } else {
+        const anyChosen = boxes.some((other) => other !== all && other.checked);
+        if (all) all.checked = !anyChosen;
+      }
+      apply();
+    });
+  }
+  input?.addEventListener('input', apply);
+  form?.addEventListener('submit', (event) => event.preventDefault());
+</script>

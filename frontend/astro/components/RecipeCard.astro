@@ -1,0 +1,43 @@
+---
+// One recipe card (2026-12-08), in the old site's card style: the photo on
+// top, the category, a red title, the total time and the yield, and a red
+// outlined pill. Used by the recipe index (/recetat) and under each recipe
+// ("more recipes"). Styles in styles/recipes.css.
+//
+// The title is the card's only link; it stretches over the whole card in
+// CSS, so all of the card is clickable while a screen reader hears one link
+// named after the recipe, not the photo, the times and the pill as well.
+//
+//   recipe:        a recipe from src/data/recipes/.
+//   lang:          the page's language.
+//   headingLevel:  2 on the index, 3 under a recipe's own <h2>.
+//   eager:         load the photo at once (the index's first row).
+import { useTranslations, localePath } from '../lib/i18n.js';
+import { recipeImages } from '../lib/recipeImages.js';
+import { recipeContent, formatMinutes, totalMinutes, foldForSearch } from '../lib/recipes.js';
+
+const { recipe, lang, headingLevel = 2, eager = false } = Astro.props;
+const t = useTranslations(lang);
+const content = recipeContent(recipe, lang);
+const image = recipeImages[recipe.slug].card;
+const category = t(`recipes_category_${recipe.category}`);
+const Heading = `h${headingLevel}`;
+
+// What the index's search box matches against.
+const searchText = foldForSearch(
+  [content.title, content.description, category, ...content.ingredients].join(' ')
+);
+---
+
+<article class="rc-card" data-category={recipe.category} data-search={searchText}>
+  <img src={image.src} width={image.width} height={image.height} alt={content.imageAlt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <div class="rc-card-body">
+    <p class="rc-card-category">{category}</p>
+    <Heading class="rc-card-title"><a href={localePath(lang, `/recetat/${recipe.slug}`)}>{content.title}</a></Heading>
+    <p class="rc-card-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>{formatMinutes(totalMinutes(recipe.minutes), t)}</span>
+      <span>{content.yield}</span>
+    </p>
+    <span class="rc-card-cta" aria-hidden="true">{t('recipes_card_cta')} →</span>
+  </div>
+</article>

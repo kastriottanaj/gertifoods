@@ -1,0 +1,11 @@
+---
+// English and German routes: /en/recetat and /de/recetat.
+import Recipes from '../../views/Recipes.astro';
+import { localeStaticPaths } from '../../lib/i18n.js';
+
+export const getStaticPaths = localeStaticPaths;
+
+const { lang } = Astro.params;
+---
+
+<Recipes lang={lang} />

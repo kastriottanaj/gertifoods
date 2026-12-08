@@ -1,0 +1,16 @@
+---
+// English and German routes: /en/recetat/<slug> and /de/recetat/<slug>.
+import RecipeDetail from '../../../views/RecipeDetail.astro';
+import { PREFIXED_LANGS } from '../../../lib/i18n.js';
+import { recipes } from '../../../../src/data/recipes/index.js';
+
+export function getStaticPaths() {
+  return PREFIXED_LANGS.flatMap((lang) =>
+    recipes.map((recipe) => ({ params: { lang, slug: recipe.slug } }))
+  );
+}
+
+const { lang, slug } = Astro.params;
+---
+
+<RecipeDetail lang={lang} slug={slug} />

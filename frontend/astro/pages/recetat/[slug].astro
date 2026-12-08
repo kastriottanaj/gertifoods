@@ -1,0 +1,14 @@
+---
+// Albanian routes: /recetat/<slug>, one per recipe in src/data/recipes/.
+import RecipeDetail from '../../views/RecipeDetail.astro';
+import { DEFAULT_LANG } from '../../lib/i18n.js';
+import { recipes } from '../../../src/data/recipes/index.js';
+
+export function getStaticPaths() {
+  return recipes.map((recipe) => ({ params: { slug: recipe.slug } }));
+}
+
+const { slug } = Astro.params;
+---
+
+<RecipeDetail lang={DEFAULT_LANG} slug={slug} />

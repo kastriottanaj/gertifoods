@@ -11,6 +11,9 @@ from config.sitemaps import (
     BLOG_POSTS,
     DEFAULT_LANG,
     PAGE_ROUTES,
+    RECIPE_DATA,
+    RECIPE_SLUGS,
+    RECIPE_SOURCES,
     SUPPORTED_LANGS,
     locale_path,
 )
@@ -37,7 +40,7 @@ class SitemapIndexTests(TestCase):
         self.assertEqual(response['Content-Type'], 'application/xml')
         xml = response.content.decode()
         self.assertIn('<sitemapindex', xml)
-        for section in ('pages', 'products', 'areas-we-serve', 'blog'):
+        for section in ('pages', 'products', 'areas-we-serve', 'blog', 'recipes'):
             self.assertIn(f'https://testserver/sitemap-{section}.xml', xml)
 
 
@@ -71,6 +74,16 @@ class SitemapTests(SimpleTestCase):
                     xml,
                 )
 
+    def test_recipes_sitemap_lists_every_recipe_in_every_language(self):
+        xml = self.client.get('/sitemap-recipes.xml', secure=True).content.decode()
+
+        for slug in RECIPE_SLUGS:
+            for lang in SUPPORTED_LANGS:
+                self.assertIn(
+                    f'<loc>https://testserver{locale_path(lang, f"/recetat/{slug}")}</loc>',
+                    xml,
+                )
+
     def test_default_language_urls_are_unprefixed(self):
         """Albanian is served at the root, so no /sq/ URL may ever be emitted."""
         xml = self.client.get('/sitemap-pages.xml', secure=True).content.decode()
@@ -90,7 +103,7 @@ class SitemapTests(SimpleTestCase):
         single element in the XHTML namespace turns off Chrome's XML viewer,
         which then renders the whole sitemap as one line of run-together text.
         """
-        for section in ('pages', 'areas-we-serve', 'blog'):
+        for section in ('pages', 'areas-we-serve', 'blog', 'recipes'):
             with self.subTest(section=section):
                 xml = self.client.get(f'/sitemap-{section}.xml', secure=True).content
                 root = ElementTree.fromstring(xml)
@@ -101,7 +114,7 @@ class SitemapTests(SimpleTestCase):
                 self.assertEqual(namespaces, {SITEMAP_NS})
 
     def test_pages_and_areas_carry_a_parseable_lastmod(self):
-        for section in ('pages', 'areas-we-serve'):
+        for section in ('pages', 'areas-we-serve', 'recipes'):
             with self.subTest(section=section):
                 xml = self.client.get(f'/sitemap-{section}.xml', secure=True).content
                 root = ElementTree.fromstring(xml)
@@ -209,6 +222,26 @@ class SitemapSourceDriftTests(SimpleTestCase):
             'frontend/src/data/blogPosts.js',
         )
 
+    def test_recipe_slugs_match_the_frontend_data(self):
+        """
+        Each recipe is its own file, named after its slug, so the sitemap can
+        date a recipe page by its own file. The slugs here, the file names,
+        the slug inside each file and the files index.js imports must agree.
+        """
+        folder = settings.BASE_DIR / RECIPE_DATA
+        files = {path.stem for path in folder.glob('*.js')} - {'index'}
+        self.assertEqual(
+            set(RECIPE_SLUGS),
+            files,
+            f'config/sitemaps.py RECIPE_SLUGS has drifted from {RECIPE_DATA}/',
+        )
+        for slug in files:
+            with self.subTest(slug=slug):
+                source = (folder / f'{slug}.js').read_text(encoding='utf-8')
+                self.assertEqual(re.findall(r"slug:\s*'([^']+)'", source), [slug])
+        index = (folder / 'index.js').read_text(encoding='utf-8')
+        self.assertEqual(set(re.findall(r"from '\./([^']+)\.js'", index)), files)
+
     def test_default_lang_is_in_supported_langs(self):
         self.assertIn(DEFAULT_LANG, SUPPORTED_LANGS)
 
@@ -223,6 +256,7 @@ class LastmodSourceTests(SimpleTestCase):
     def sources(self):
         yield from ((path, route['sources']) for path, route in PAGE_ROUTES.items())
         yield ('/areas/<slug>', AREA_SOURCES)
+        yield ('/recetat/<slug>', RECIPE_SOURCES)
 
     def test_every_declared_source_file_exists(self):
         for route, paths in self.sources():
@@ -240,7 +274,8 @@ class LastmodSourceTests(SimpleTestCase):
         otherwise leave that page frozen at its template's date.
         """
         copy = (settings.BASE_DIR / TRANSLATIONS).read_text(encoding='utf-8')
-        prefixes = [route['keys'] for route in PAGE_ROUTES.values()] + AREA_SLUGS
+        # 'recipe' is the recipe pages' labels (RecipeSitemap).
+        prefixes = [route['keys'] for route in PAGE_ROUTES.values()] + AREA_SLUGS + ['recipe']
 
         for prefix in prefixes:
             with self.subTest(prefix=prefix):

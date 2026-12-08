@@ -46,6 +46,28 @@ LANDING_SHARED = (
     f'{ASTRO}/styles/landing.css',
 )
 
+# The recipes (2026-12-08) are defined in frontend/src/data/recipes/, one file
+# per recipe named after its slug; keep this list in sync (config/tests.py
+# checks it).
+RECIPE_SLUGS = [
+    'torte-e-embel-me-tortilla',
+    'rolat-me-tortilla',
+    'wrap-me-pule-dhe-perime',
+    'quesadilla-me-djathe',
+    'torte-e-kripur-me-tortilla',
+]
+RECIPE_DATA = 'frontend/src/data/recipes'
+
+# What the recipe index and every recipe page share: the card, the helpers,
+# the photos and the stylesheet.
+RECIPE_SHARED = (
+    f'{ASTRO}/components/RecipeCard.astro',
+    f'{ASTRO}/lib/recipes.js',
+    f'{ASTRO}/lib/recipeImages.js',
+    f'{ASTRO}/styles/recipes.css',
+    'frontend/src/assets/recipes',
+)
+
 # Frontend (Astro) routes that aren't backed by a DB model. 'keys' is the
 # prefix this page's copy carries in frontend/src/i18n/translations.js, so an
 # edit to the text alone still dates the page (see config/source_lastmod.py).
@@ -114,6 +136,16 @@ PAGE_ROUTES = {
         'priority': 0.8,
         'sources': page_sources('blog', 'Blog.astro'),
         'keys': 'blog',
+    },
+    # The recipe index (2026-12-08). It prints a card for every recipe and
+    # searches their text, so all the recipe files date it.
+    '/recetat': {
+        'changefreq': 'monthly',
+        'priority': 0.7,
+        'sources': page_sources('recetat', 'Recipes.astro')
+        + RECIPE_SHARED
+        + (RECIPE_DATA,),
+        'keys': 'recipes',
     },
 }
 
@@ -321,6 +353,30 @@ class BlogSitemap(LocalizedSitemap):
         return date.fromisoformat(post['updated'] or post['published'])
 
 
+# One template renders every recipe page. Each page is also dated by its own
+# recipe file, so an edit to one recipe dates that recipe alone; the three
+# "more recipes" cards at the bottom are left out, as shared machinery is in
+# page_sources(). The copy is the recipe_* labels (prep, ingredients, ...).
+RECIPE_SOURCES = (
+    f'{ASTRO}/views/RecipeDetail.astro',
+    f'{ASTRO}/pages/recetat/[slug].astro',
+    f'{ASTRO}/pages/[lang]/recetat/[slug].astro',
+) + RECIPE_SHARED
+
+
+class RecipeSitemap(LocalizedSitemap):
+    changefreq = 'monthly'
+    priority = 0.6
+
+    def paths(self):
+        return [f'/recetat/{slug}' for slug in RECIPE_SLUGS]
+
+    def lastmod(self, item):
+        path, _lang = item
+        slug = path.rsplit('/', 1)[1]
+        return last_commit(RECIPE_SOURCES + (f'{RECIPE_DATA}/{slug}.js',), 'recipe')
+
+
 class ProductSitemap(LocalizedSitemap):
     changefreq = 'weekly'
     priority = 0.8
@@ -355,4 +411,5 @@ SITEMAPS = {
     'supply': SupplySitemap,
     'products': ProductSitemap,
     'blog': BlogSitemap,
+    'recipes': RecipeSitemap,
 }

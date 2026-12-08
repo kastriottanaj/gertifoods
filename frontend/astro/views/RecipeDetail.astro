@@ -1,0 +1,171 @@
+---
+// One recipe (/recetat/<slug>), added 2026-12-08: each of the five recipes
+// on /recetat gets its own page, so Google can show it as a recipe result
+// (Kastriot's choice). The dish's photo is the banner, with the title, the
+// times and the yield over it; then the ingredients beside the numbered
+// steps, a "for your menu" tip that links to the tortilla page, the quote
+// band and three more recipes.
+//
+// The quote button opens the site's sample/offer modal with the lead source
+// `recipes` and the tortillas this recipe uses in the products field.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import RecipeCard from '../components/RecipeCard.astro';
+import LinkedText from '../components/LinkedText.astro';
+import ModalHost from '../islands/ModalHost.jsx';
+import { islandMessages } from '../lib/islandMessages.js';
+import { useTranslations, localePath, normalizePath } from '../lib/i18n.js';
+import { breadcrumbSchema, jsonLd } from '../lib/schema.js';
+import { plainCopy } from '../lib/copyLinks.js';
+import { recipes, getRecipe } from '../../src/data/recipes/index.js';
+import { recipeImages } from '../lib/recipeImages.js';
+import { recipeContent, recipeTimes, totalMinutes, isoDuration } from '../lib/recipes.js';
+import '../styles/recipes.css';
+
+const { lang, slug } = Astro.props;
+const t = useTranslations(lang);
+const p = (path) => localePath(lang, path);
+const absolute = (path) => new URL(path, Astro.site).href;
+
+const recipe = getRecipe(slug);
+const content = recipeContent(recipe, lang);
+const images = recipeImages[recipe.slug];
+const category = t(`recipes_category_${recipe.category}`);
+const times = recipeTimes(recipe, t);
+
+// The next three recipes in the index's order, wrapping round to the start.
+const index = recipes.indexOf(recipe);
+const more = [1, 2, 3].map((step) => recipes[(index + step) % recipes.length]);
+
+// Google's rules for the times: prepTime and cookTime only together, or
+// totalTime alone. The no-cook recipes (the sweet cake, the pinwheels) give
+// the total only, chilling included.
+const { prep = 0, cook = 0 } = recipe.minutes;
+const timesSchema = cook
+  ? { prepTime: isoDuration(prep), cookTime: isoDuration(cook) }
+  : {};
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Recipe',
+      name: content.title,
+      description: plainCopy(content.description),
+      // The wide banner and the card, two shapes of the same photo.
+      image: [absolute(images.banner.src), absolute(images.card.src)],
+      author: { '@type': 'Organization', name: 'Gerti Foods', url: 'https://gertifoods.com/' },
+      mainEntityOfPage: new URL(normalizePath(Astro.url.pathname), Astro.site).href,
+      inLanguage: lang,
+      recipeCategory: category,
+      recipeYield: content.yield,
+      ...timesSchema,
+      totalTime: isoDuration(totalMinutes(recipe.minutes)),
+      recipeIngredient: content.ingredients.map(plainCopy),
+      recipeInstructions: content.steps.map((text, position) => ({
+        '@type': 'HowToStep',
+        position: position + 1,
+        text: plainCopy(text),
+      })),
+    },
+    // The trail printed over the banner: the recipes, then this recipe's
+    // category, as on a blog post. There is no category page, so the last
+    // step has no URL.
+    breadcrumbSchema([
+      { name: t('footer_home'), url: absolute(p('/')) },
+      { name: t('recipes_title'), url: absolute(p('/recetat')) },
+      { name: category },
+    ]),
+  ],
+};
+---
+
+<BaseLayout
+  title={content.seoTitle}
+  description={content.seoDescription}
+  lang={lang}
+  brandSuffix={false}
+  appClass=" rc-app"
+>
+  <script
+    slot="head"
+    type="application/ld+json"
+    is:inline
+    set:html={jsonLd(schema)}
+  />
+
+  <article class="rc rc-recipe">
+    <PageBanner image={images.banner} alt={content.imageAlt}>
+      <nav class="rc-breadcrumb"><a href={p('/recetat')}>{t('recipes_title')}</a> / <span>{category}</span></nav>
+      <header class="rc-recipe-header">
+        <h1>{content.title}</h1>
+        <p>{content.description}</p>
+        <dl class="rc-facts">
+          {times.map(({ label, value }) => (
+            <div><dt>{label}</dt><dd>{value}</dd></div>
+          ))}
+          <div><dt>{t('recipe_yield')}</dt><dd>{content.yield}</dd></div>
+        </dl>
+      </header>
+    </PageBanner>
+
+    <div class="rc-recipe-body">
+      <section class="rc-ingredients" aria-labelledby="rc-ingredients-title">
+        <h2 id="rc-ingredients-title" class="rc-h2">{t('recipe_ingredients')}</h2>
+        <ul>
+          {content.ingredients.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+
+      <div class="rc-method">
+        <section aria-labelledby="rc-steps-title">
+          <h2 id="rc-steps-title" class="rc-h2">{t('recipe_steps')}</h2>
+          <ol class="rc-steps">
+            {content.steps.map((step, position) => (
+              <li><span class="rc-step-number" aria-hidden="true">{position + 1}</span><p>{step}</p></li>
+            ))}
+          </ol>
+        </section>
+
+        <section class="rc-tip" aria-labelledby="rc-tip-title">
+          <h2 id="rc-tip-title" class="rc-tip-title">{t('recipe_tip_title')}</h2>
+          <p><LinkedText text={content.tip} lang={lang} /></p>
+        </section>
+      </div>
+    </div>
+
+    <section class="rc-cta">
+      <div class="rc-cta-copy">
+        <h2>{t('recipe_cta_title')}</h2>
+        <p>{t('recipe_cta_body')}</p>
+      </div>
+      <div class="rc-cta-actions">
+        <button type="button" class="rc-btn rc-btn-primary" data-open-modal="sample" data-modal-products={content.modalProducts}>{t('recipes_cta_quote')}</button>
+        <a href={p('/products/tortilla')} class="rc-btn rc-btn-outline">{t('recipes_cta_tortillas')}</a>
+      </div>
+    </section>
+
+    <section class="rc-more" aria-labelledby="rc-more-title">
+      <h2 id="rc-more-title" class="rc-h2">{t('recipe_more')}</h2>
+      <div class="rc-grid rc-grid-more">
+        {more.map((other) => <RecipeCard recipe={other} lang={lang} headingLevel={3} />)}
+      </div>
+      <a href={p('/recetat')} class="rc-back">← {t('recipe_back')}</a>
+    </section>
+  </article>
+
+  <ModalHost client:load lang={lang} messages={islandMessages(lang)} sampleSource="recipes" closeOnSampleSuccess={true} />
+</BaseLayout>
+
+<script>
+  // The modal bridge every landing page has (see Recipes.astro).
+  document.querySelectorAll<HTMLElement>('[data-open-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const name = btn.dataset.openModal;
+      const products = btn.dataset.modalProducts;
+      const detail = products ? { modal: name, products } : name;
+      (window as any).__gfPendingModal = detail;
+      window.dispatchEvent(new CustomEvent('gf:open-modal', { detail }));
+    });
+  });
+</script>
