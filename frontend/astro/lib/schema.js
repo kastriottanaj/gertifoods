@@ -4,6 +4,8 @@
 // .astro template a bare `{` would need escaping. Emitting it via
 // JSON.stringify() produces the same graph, just minified.
 
+import { SOCIAL_PROFILES } from './socialProfiles.js';
+
 const ORIGIN = 'https://gertifoods.com';
 const ORGANIZATION_ID = `${ORIGIN}/#organization`;
 // UN/CEFACT common code for "one" — the unit of count. See productSchema().
@@ -38,6 +40,9 @@ export const organizationSchema = {
         contactType: 'sales',
         availableLanguage: ['sq', 'en', 'de'],
       },
+      // The company's own Facebook, Instagram and LinkedIn pages (see
+      // socialProfiles.js), so search engines can tie them to this entity.
+      sameAs: SOCIAL_PROFILES.map((profile) => profile.url),
     },
     {
       '@type': 'LocalBusiness',

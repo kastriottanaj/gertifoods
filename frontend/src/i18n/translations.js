@@ -1006,6 +1006,8 @@ const translations = {
     footer_col_company: 'Kompania',
     footer_home: 'Kreu',
     footer_certifications: 'ISO 22000',
+    // Label of the footer's social icons (read by screen readers)
+    footer_follow: 'Na ndiq',
 
     // Sample Request Form
     sample_form_title: 'Kërkoni Mostra',
@@ -2059,6 +2061,8 @@ const translations = {
     footer_col_company: 'Company',
     footer_home: 'Home',
     footer_certifications: 'ISO 22000',
+    // Label of the footer's social icons (read by screen readers)
+    footer_follow: 'Follow us',
 
     // Sample Request Form
     sample_form_title: 'Request Samples',
@@ -3110,6 +3114,8 @@ const translations = {
     footer_col_company: 'Unternehmen',
     footer_home: 'Startseite',
     footer_certifications: 'ISO 22000',
+    // Label of the footer's social icons (read by screen readers)
+    footer_follow: 'Folgen Sie uns',
 
     // Sample Request Form
     sample_form_title: 'Muster anfordern',

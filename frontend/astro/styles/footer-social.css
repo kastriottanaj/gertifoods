@@ -1,0 +1,53 @@
+/* Social icons in the footer's brand column, under the address (2026-12-09).
+   Karrota's mockup puts Facebook and Instagram icons in the header; ours has no
+   room left, so they live here, with LinkedIn as well.
+
+   Round outlined buttons, white on the dark footer, that fill with the brand
+   red on hover. 40px circles: comfortable to tap, and the row stays smaller
+   than the logo above it. The selectors start at .footer-section so they
+   outrank App.css's `.footer-section a` (its 75% white) whatever order the two
+   stylesheets load in. */
+.footer-section .footer-social {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.footer-section .footer-social a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  color: #fff;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.footer-section .footer-social a:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.footer-social svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+/* Instagram's mark is drawn as outlines, the other two as solid shapes. */
+.footer-social svg .outline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-section .footer-social a {
+    transition: none;
+  }
+}
