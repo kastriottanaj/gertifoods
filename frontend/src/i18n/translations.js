@@ -120,7 +120,8 @@ const translations = {
 
     // Product categories preview
     categories_eyebrow: 'PRODUKTET TONA',
-    categories_title: 'Çfarë piqet në fabrikën tonë në Prizren',
+    // No-break spaces (\u00a0) keep "raw byrek" on one line (2026-12-08).
+    categories_title: 'Tortilla të freskëta dhe byrek\u00a0i\u00a0papjekur nga fabrika jonë në Prizren',
     categories_subtitle: 'Gama e gjerë që mbulon çdo pikë shitjeje — nga furra lokale e restorante, te hotele, supermarkete e katering.',
     category_pite_title: 'Byrek',
     category_pite_desc: 'Me djathë, spinaq e mish — cilësi e pandryshueshme në çdo paketë.',
@@ -1166,7 +1167,7 @@ const translations = {
 
     // Product categories preview
     categories_eyebrow: 'OUR PRODUCTS',
-    categories_title: 'What we bake in our Prizren factory',
+    categories_title: 'Fresh tortillas and unbaked\u00a0byrek from our Prizren factory',
     categories_subtitle: 'A range wide enough for every kind of point-of-sale — local bakeries and restaurants, hotels, supermarkets and catering.',
     category_pite_title: 'Byrek (pies)',
     category_pite_desc: 'Cheese, spinach and meat — same quality in every pack.',
@@ -2179,7 +2180,7 @@ const translations = {
 
     // Product categories preview
     categories_eyebrow: 'UNSERE PRODUKTE',
-    categories_title: 'Was wir in unserer Fabrik in Prizren backen',
+    categories_title: 'Frische Tortillas und ungebackener\u00a0Börek aus unserer Fabrik in Prizren',
     categories_subtitle: 'Ein Sortiment für jeden Verkaufspunkt — lokale Bäckereien und Restaurants, Hotels, Supermärkte und Catering.',
     category_pite_title: 'Börek',
     category_pite_desc: 'Mit Käse, Spinat und Fleisch — gleiche Qualität in jeder Packung.',
