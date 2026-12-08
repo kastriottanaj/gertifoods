@@ -5,9 +5,14 @@
 // the site Navbar on those pages (BaseLayout showNavbar={false}).
 //
 // The call-to-action label is the page's own key, since the mockups word it
-// differently per page. `langStyle` follows the mockups too: 'code' shows the
-// plain "DE ▾" of the byrektore mockup, 'name' the boxed "Shqip ▾" of the
-// furra-buke one.
+// differently per page. `langStyle` follows the mockups too: 'plain' is the
+// bare "DE ▾" of the byrektore mockup, 'boxed' the outlined button of the
+// furra-buke one. Both show the language code. The furra-buke mockup spelled
+// the name out ("Shqip ▾") until 2026-12-08, when Recipes joined the right
+// half: with "Deutsch ▾" and "Angebot anfordern" it was 10px too wide at
+// 1100-1119px on 7 German pages, and Kastriot chose the codes (as in the
+// site header) over folding the header up to 1139px. The open list still
+// names each language.
 //
 // Styles live in ../styles/landing.css, imported by the page's own stylesheet.
 //
@@ -19,8 +24,10 @@
 // Private Label (2026-12-07) sits on the right, before the language, not as
 // a fifth link on the left as in the site header: the left half had no room.
 // Albanian would need about 523px, and each side of the badge gets 498px at
-// most. Widths are in landing.css, at the max-width: 1099px rule. On phones it
-// is in the menu, before the call to action.
+// most. Recipes (2026-12-08) follows it, the order the site header reads in
+// (Private Label, logo, Recetat). Widths are in landing.css, at the
+// max-width: 1099px rule. On phones both are in the menu, before the call to
+// action.
 import {
   useTranslations,
   localePath,
@@ -33,11 +40,10 @@ import logo from '../../src/assets/gerti-foods-logo.webp';
 import { supplySegments } from '../../src/data/supply.js';
 import { navCurrent } from '../lib/navCurrent.js';
 
-const { lang, ctaLabel, langStyle = 'code' } = Astro.props;
+const { lang, ctaLabel, langStyle = 'plain' } = Astro.props;
 const t = useTranslations(lang);
 const p = (path) => localePath(lang, path);
 const currentPath = normalizePath(Astro.url.pathname);
-const langLabel = langStyle === 'name' ? LANG_LABELS[lang] : lang.toUpperCase();
 // The link of the page you are on is bold, as in the site header
 // (lib/navCurrent.js). Every page with this header is a /furnizim page, so in
 // practice "Për bizneset" is the one marked, plus the page's own entry in its
@@ -71,11 +77,12 @@ const SEGMENTS = supplySegments.map((s) => [
     </nav>
     <div class="lp-header-end">
       <a href={p('/private-label')} class="lp-header-link" aria-current={current('/private-label')}>{t('nav_private_label')}</a>
-      <details class={`lp-lang${langStyle === 'name' ? ' lp-lang-boxed' : ''}`}>
-        <summary>{langLabel} <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></summary>
+      <a href={p('/recetat')} class="lp-header-link" aria-current={current('/recetat')}>{t('nav_recipes')}</a>
+      <details class={`lp-lang${langStyle === 'boxed' ? ' lp-lang-boxed' : ''}`}>
+        <summary title={LANG_LABELS[lang]}>{lang.toUpperCase()} <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></summary>
         <div>
           {SUPPORTED_LANGS.map((code) => (
-            <a href={alternatePath(code, currentPath)} hreflang={code} data-lang-choice={code} aria-current={code === lang ? 'true' : undefined}>{LANG_LABELS[code]}</a>
+            <a href={alternatePath(code, currentPath)} hreflang={code} lang={code} data-lang-choice={code} aria-current={code === lang ? 'true' : undefined}>{LANG_LABELS[code]}</a>
           ))}
         </div>
       </details>
@@ -89,6 +96,7 @@ const SEGMENTS = supplySegments.map((s) => [
         <a href={p('/areas')} aria-current={current('/areas')}>{t('lp_nav_areas')}</a>
         <a href={p('/about')} aria-current={current('/about')}>{t('nav_about')}</a>
         <a href={p('/private-label')} aria-current={current('/private-label')}>{t('nav_private_label')}</a>
+        <a href={p('/recetat')} aria-current={current('/recetat')}>{t('nav_recipes')}</a>
         <button type="button" class="lp-btn lp-btn-red" data-open-modal="sample">{ctaLabel}</button>
       </nav>
     </details>

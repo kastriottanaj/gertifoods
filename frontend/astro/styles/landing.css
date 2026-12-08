@@ -52,9 +52,9 @@
 .lp-nav-drop > div a { padding: 9px 10px; border-radius: 6px; font-weight: 500; }
 .lp-nav-drop > div a:hover { background: var(--soft); }
 .lp-header-end { grid-column: 3; grid-row: 1; justify-self: end; display: flex; align-items: center; gap: 16px; }
-/* Private Label (2026-12-07): looks like the links on the left, but sits
-   here because the left half had no room for a fifth link (widths at the
-   max-width: 1099px rule). */
+/* Private Label (2026-12-07) and Recipes (2026-12-08): they look like the
+   links on the left, but sit here because the left half had no room for a
+   fifth link (widths at the max-width: 1099px rule). */
 .lp-header-link { font-size: 14px; font-weight: 500; white-space: nowrap; }
 .lp-lang { position: relative; font-size: 14px; font-weight: 600; }
 .lp-lang summary { list-style: none; cursor: pointer; padding: 8px 6px; display: flex; align-items: center; gap: 4px; }
@@ -204,12 +204,15 @@
    20px gaps and the 48px page margin leave: 434px at 1100px, 498px from
    1228px. Everything must stay on one line.
 
-   Widest of the 24 pages, measured 2026-12-07 in DM Sans (headless Chrome),
-   links | Private Label + language + CTA:
-     Albanian 417.5 | 314.8, German 407 | 374.7, English 397.2 | 348.9.
-   So Albanian's links need 1067px, and German's right half has 59px to
-   spare at 1100px. A fifth link on the left (Private Label, about 107px with
-   its gap) would not fit even in 498px.
+   Widest of the 24 pages, measured 2026-12-08 in DM Sans (headless Chrome,
+   144 views at 1099-1920px), links | Private Label + Recipes + language +
+   CTA:
+     Albanian 417.5 | 363.3, German 407 | 406.2, English 397.2 | 388.3.
+   So Albanian's links need 1067px, and German's right half has 28px to
+   spare at 1100px. With the language spelled out ("Deutsch ▾", until
+   2026-12-08) German's right half needed 443.8px, too wide below 1120px.
+   A fifth link on the left (Private Label, about 107px with its gap) would
+   not fit even in 498px.
 
    Before the fold moved here (2026-11-08), the links wrapped onto two lines
    at ≈960–1099px or pushed the badge off centre. Folded, language moves to

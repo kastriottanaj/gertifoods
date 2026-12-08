@@ -55,7 +55,7 @@ const schema = {
   <script slot="head" type="application/ld+json" is:inline set:html={jsonLd(schema)} />
 
   <div class="lp lk">
-    <LandingHeader lang={lang} ctaLabel={k('cta_primary')} langStyle="name" />
+    <LandingHeader lang={lang} ctaLabel={k('cta_primary')} langStyle="boxed" />
 
     <section class="lp-hero lk-hero" style={`--lk-hero: url(${heroImage.src})`}>
       <img src={heroImage.src} width={heroImage.width} height={heroImage.height} alt={k('hero_alt')} class="lp-hero-img" fetchpriority="high" />
