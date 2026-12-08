@@ -1047,6 +1047,9 @@ const translations = {
     whatsapp_label: 'Bisedo në WhatsApp',
     whatsapp_greeting: 'Përshëndetje, jam i interesuar për produktet Gerti Foods.',
 
+    // Back-to-top button (BackToTop.astro)
+    back_to_top: 'Kthehu lart',
+
     // 404
     nf_title: 'Faqja nuk u gjet',
     nf_meta: 'Faqja që kërkoni nuk ekziston ose mund të jetë zhvendosur. Kthehuni te faqja kryesore ose shikoni produktet tona.',
@@ -2093,6 +2096,9 @@ const translations = {
     // WhatsApp
     whatsapp_label: 'Chat on WhatsApp',
     whatsapp_greeting: 'Hello, I\'m interested in Gerti Foods products.',
+
+    // Back-to-top button (BackToTop.astro)
+    back_to_top: 'Back to top',
 
     // 404
     nf_title: 'Page Not Found',
@@ -3141,6 +3147,9 @@ const translations = {
     // WhatsApp
     whatsapp_label: 'Per WhatsApp chatten',
     whatsapp_greeting: 'Hallo, ich interessiere mich für Gerti Foods Produkte.',
+
+    // Back-to-top button (BackToTop.astro)
+    back_to_top: 'Nach oben',
 
     // 404
     nf_title: 'Seite nicht gefunden',

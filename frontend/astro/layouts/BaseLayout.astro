@@ -25,6 +25,7 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import CookieConsent from '../components/CookieConsent.astro';
+import BackToTop from '../components/BackToTop.astro';
 import WebMCPTools from '../components/WebMCPTools.astro';
 import { islandMessages } from '../lib/islandMessages.js';
 
@@ -447,6 +448,8 @@ const popupMessages = islandMessages(lang, 'popup');
       {showFooter && <Footer lang={lang} />}
       <WhatsAppButton lang={lang} />
       <CookieConsent lang={lang} />
+      {/* After the cookie banner: its script reads whether the banner is open. */}
+      <BackToTop lang={lang} />
       <WebMCPTools />
     </div>
 

@@ -1,0 +1,106 @@
+/* Back-to-top button (BackToTop.astro), from Karrota's website mockup: a red
+   circle with a white arrow in the bottom right corner (2026-12-09).
+
+   The mockup's circle is 30px, drawn for a page without a WhatsApp button.
+   Here it sits right above that button, so it is 44px: the size a thumb can
+   hit reliably, and close to the WhatsApp button's 48px, so the two read as
+   one stack rather than a big button with a dot on top.
+
+   Position: the script in BackToTop.astro places it 12px above the WhatsApp
+   button and centres it on the button's right end. It reads the WhatsApp
+   button's live position, so it follows each page's own offset for it: on
+   phones that button is lifted to 84px everywhere, and to 88px on /furnizim
+   and the UK and France pages, to clear their bottom bars. The values below
+   are the fallback for when the WhatsApp button is hidden: About, the /areas
+   hub and six area pages hide it on phones, because their own bottom bar
+   (58-64px tall) has WhatsApp and call buttons, and there this button takes
+   the WhatsApp button's usual place at 84px. */
+.to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 80px;
+  z-index: 900;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  /* The white ring keeps the circle visible where it floats over the red
+     call-to-action bands; over white it simply disappears. */
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+
+  /* Hidden until the visitor has scrolled a screen down (the script adds
+     .is-visible). visibility, not just opacity, so a hidden button is out of
+     the tab order and silent to screen readers; it switches after the fade. */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease, visibility 0s;
+}
+
+/* The same lift as the WhatsApp button's. */
+.to-top.is-visible:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+/* The arrow keeps the mockup's proportion: about 40% of the circle's width
+   (17.5px here), with a 3px stroke. */
+.to-top svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Fallback positions, used where the WhatsApp button is hidden (see above):
+   its own phone place, above the page's bar. */
+@media (max-width: 768px) {
+  .to-top {
+    bottom: 84px;
+  }
+}
+
+@media (max-width: 600px) {
+  .to-top {
+    right: 18px;
+  }
+}
+
+/* Out of the way while a phone menu is open: the classic header's slide-down
+   panel and the /furnizim header's menu. */
+.app:has(.navbar-mobile.is-open) .to-top,
+.app:has(.lp-menu[open]) .to-top {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top,
+  .to-top.is-visible,
+  .to-top.is-visible:hover {
+    transform: none;
+    transition: none;
+  }
+}
+
+@media print {
+  .to-top {
+    display: none;
+  }
+}

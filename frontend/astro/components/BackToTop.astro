@@ -1,0 +1,90 @@
+---
+// Back-to-top button, from Karrota's website mockup (2026-12-09): the red
+// circle with a white arrow in the bottom right corner. It appears once the
+// visitor is a screen down the page and sits right above the WhatsApp button.
+// Looks and placement: ../styles/back-to-top.css.
+//
+// A <button> with a script rather than an <a href="#top">: a fragment link
+// would add a history entry, so the browser's Back button would first scroll
+// the visitor back down instead of leaving the page, and analytics that watch
+// the history may count the new address as another page view. Without
+// JavaScript the button never shows, so it is never a dead control.
+//
+// BaseLayout renders it after the cookie banner on purpose: this script must
+// run after the banner's, which is what decides whether the banner is open.
+import { useTranslations } from '../lib/i18n.js';
+import '../styles/back-to-top.css';
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<button type="button" class="to-top" aria-label={t('back_to_top')} data-to-top>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M6 15l6-6 6 6"></path>
+  </svg>
+</button>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-to-top]');
+  const whatsapp = document.querySelector<HTMLElement>('.wa-btn');
+  const banner = document.querySelector<HTMLElement>('[data-cookie-consent]');
+
+  // Space between this button and the WhatsApp button below it.
+  const GAP = 12;
+
+  if (button) {
+    // Stack on the WhatsApp button wherever this page puts it: its offset
+    // differs per page and per width (see back-to-top.css). Where a page hides
+    // it, the stylesheet's own position applies instead.
+    const place = () => {
+      const style = whatsapp ? getComputedStyle(whatsapp) : null;
+      if (!whatsapp || !style || style.display === 'none') {
+        button.style.removeProperty('right');
+        button.style.removeProperty('bottom');
+        return;
+      }
+      const height = whatsapp.offsetHeight;
+      button.style.right = `${parseFloat(style.right) + (height - button.offsetHeight) / 2}px`;
+      button.style.bottom = `${parseFloat(style.bottom) + height + GAP}px`;
+    };
+
+    let frame = 0;
+    let replace = true;
+    const update = () => {
+      frame = 0;
+      if (replace) {
+        replace = false;
+        place();
+      }
+      // Kept away while the cookie banner is open: on a phone the banner
+      // covers the bottom of the screen, and it wants an answer first.
+      const bannerOpen = !!banner && banner.style.display !== 'none';
+      button.classList.toggle('is-visible', !bannerOpen && window.scrollY > window.innerHeight);
+    };
+    const queue = (andPlace = false) => {
+      if (andPlace) replace = true;
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', () => queue(), { passive: true });
+    window.addEventListener('resize', () => queue(true));
+    // Fired by CookieConsent.astro when the banner is answered and closes.
+    window.addEventListener('gf:consent', () => queue());
+
+    button.addEventListener('click', () => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      // Keyboard and screen-reader users carry on from the top as well, not
+      // from down here: focus moves to the first link or button the header
+      // shows at this width ("Produktet" on a desktop; on a phone, where the
+      // links are folded into the menu, the first one still on screen). A
+      // mouse click shows no focus ring there; a keypress does.
+      const first = Array.from(
+        document.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
+      ).find((el) => el !== button && el.getClientRects().length > 0);
+      first?.focus({ preventScroll: true });
+    });
+  }
+</script>
