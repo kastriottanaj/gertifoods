@@ -11,7 +11,7 @@ import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import BannerSwoosh from '../components/BannerSwoosh.astro';
 // Classic section style (red headings, pill buttons, old product cards).
 import '../styles/sections-classic.css';
-import { useTranslations, localePath } from '../lib/i18n.js';
+import { useTranslations, localePath, whatsappLink } from '../lib/i18n.js';
 import { getProducts } from '../lib/products.js';
 import { productCopy } from '../lib/productCopy.js';
 import { islandMessages } from '../lib/islandMessages.js';
@@ -147,7 +147,7 @@ const messages = islandMessages(lang);
 
     <div class="products-mobile-contact">
       <a href="tel:+38349111150">☎ &nbsp; {t('products_call_now')}</a>
-      <a href="https://wa.me/38349111150" target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={15} /> &nbsp; {t('products_whatsapp')}</a>
+      <a href={whatsappLink(t)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={15} /> &nbsp; {t('products_whatsapp')}</a>
     </div>
 
     <ModalHost client:load lang={lang} messages={messages} sampleSource="products_hero" closeOnSampleSuccess={true} />

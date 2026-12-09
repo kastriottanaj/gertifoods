@@ -25,7 +25,7 @@ import '../styles/sections-classic.css';
 import '../styles/areas-classic.css';
 import SupplyLinks from '../components/SupplyLinks.astro';
 import LinkedText from '../components/LinkedText.astro';
-import { useTranslations, localePath } from '../lib/i18n.js';
+import { useTranslations, localePath, whatsappLink } from '../lib/i18n.js';
 import { breadcrumbSchema, faqSchema, jsonLd } from '../lib/schema.js';
 import { areas } from '../../src/data/areas.js';
 import kosovoHero from '../../src/assets/gerti-foods-kosovo.webp';
@@ -273,6 +273,6 @@ const schema = {
     <SupplyLinks lang={lang} slugs={supplyPages} />
 
     <section class="kosovo-growth"><i>⌕</i><div><h2>{k('growth_title')}</h2><p>{k('growth_body')}</p></div><a href="tel:+38349111150">☎ &nbsp; +383 49 111 150</a><a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">{t('footer_book_meeting')}</a></section>
-    <div class="kosovo-mobile-contact"><a href="tel:+38349111150">☎ &nbsp; {t('products_call_now')}</a><a href="https://wa.me/38349111150" target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={15} /> &nbsp; WhatsApp</a></div>
+    <div class="kosovo-mobile-contact"><a href="tel:+38349111150">☎ &nbsp; {t('products_call_now')}</a><a href={whatsappLink(t)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={15} /> &nbsp; WhatsApp</a></div>
   </div>
 </BaseLayout>

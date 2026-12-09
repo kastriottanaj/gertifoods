@@ -2,15 +2,13 @@
 // Astro port of src/components/WhatsAppButton.jsx. Purely a styled link with no
 // state, so it becomes plain HTML — the greeting is encoded into the href at
 // build time instead of on every render.
-import { useTranslations } from '../lib/i18n.js';
+import { useTranslations, whatsappLink } from '../lib/i18n.js';
 import '../../src/components/WhatsAppButton.css';
-
-const PHONE = '38349111150';
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const href = `https://wa.me/${PHONE}?text=${encodeURIComponent(t('whatsapp_greeting'))}`;
+const href = whatsappLink(t);
 const label = t('whatsapp_label');
 ---
 

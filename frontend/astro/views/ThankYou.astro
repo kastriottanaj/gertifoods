@@ -16,10 +16,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import BannerSwoosh from '../components/BannerSwoosh.astro';
 // Decorative banner photo behind the confirmation, as on the old site's pages.
 import bannerImage from '../../src/assets/bakery-interior.webp';
-import { useTranslations, localePath } from '../lib/i18n.js';
+import { useTranslations, localePath, whatsappLink } from '../lib/i18n.js';
 import { PENDING_LEAD_KEY } from '../../src/lib/conversion.js';
-
-const WHATSAPP_PHONE = '38349111150';
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
@@ -27,9 +25,7 @@ const p = (path) => localePath(lang, path);
 
 // Same greeting the floating WhatsApp button uses, so a visitor who taps
 // through from here opens the conversation the site already scripts for them.
-const whatsappHref = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
-  t('whatsapp_greeting')
-)}`;
+const whatsappHref = whatsappLink(t);
 
 const STEPS = [1, 2, 3];
 ---

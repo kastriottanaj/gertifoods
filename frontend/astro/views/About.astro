@@ -7,7 +7,7 @@ import BannerSwoosh from '../components/BannerSwoosh.astro';
 import LinkedText from '../components/LinkedText.astro';
 // Classic section style (red headings, pill buttons, old product cards).
 import '../styles/sections-classic.css';
-import { useTranslations, localePath } from '../lib/i18n.js';
+import { useTranslations, localePath, whatsappLink } from '../lib/i18n.js';
 // Tortillas, not bread rolls (2026-11-29, Kastriot): the /products and
 // imprint banner photo. The CMO asked for no bread framing.
 import heroImage from '../../src/assets/products-hero-tortillas.webp';
@@ -107,6 +107,6 @@ const p = (path) => localePath(lang, path);
       <div><a href="tel:+38349111150" class="about-phone">☎ &nbsp; {t('about_call')} +383 49 111 150</a><a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">{t('footer_book_meeting')}</a></div>
     </section>
 
-    <div class="about-mobile-contact"><a href="tel:+38349111150">☎ &nbsp; {t('products_call_now')}</a><a href="https://wa.me/38349111150" target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={15} /> &nbsp; WhatsApp</a></div>
+    <div class="about-mobile-contact"><a href="tel:+38349111150">☎ &nbsp; {t('products_call_now')}</a><a href={whatsappLink(t)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={15} /> &nbsp; WhatsApp</a></div>
   </div>
 </BaseLayout>

@@ -53,6 +53,25 @@ export function useTranslations(lang = DEFAULT_LANG) {
 }
 
 /**
+ * The one WhatsApp chat link every WhatsApp button on the site uses: the
+ * number, plus a greeting already typed into the chat in the page's language,
+ * so the team sees at once that the message came from the website. Kastriot
+ * asked for the greeting on every button (2026-12-09); until then only the
+ * floating button and the thank-you page sent it, and the buttons inside the
+ * pages opened an empty chat.
+ *
+ * It lives here rather than in a module of its own because every view already
+ * imports this file: a new module in the views moved the order of the product
+ * and /furnizim pages' stylesheets in the build. Keep the https://wa.me/
+ * prefix, which is how the contact tracker in BaseLayout counts WhatsApp clicks.
+ */
+export const WHATSAPP_PHONE = '38349111150';
+
+export function whatsappLink(t) {
+  return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(t('whatsapp_greeting'))}`;
+}
+
+/**
  * Turns a build-time pathname into the URL the site actually serves.
  *
  * With build.format: 'file' the pathname carries the on-disk extension

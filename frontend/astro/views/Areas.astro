@@ -7,7 +7,7 @@ import BannerSwoosh from '../components/BannerSwoosh.astro';
 import '../styles/sections-classic.css';
 // Dark photo banner, as on the old site; this sheet only recolours it.
 import '../styles/areas-classic.css';
-import { useTranslations, localePath } from '../lib/i18n.js';
+import { useTranslations, localePath, whatsappLink } from '../lib/i18n.js';
 import { areas } from '../../src/data/areas.js';
 import heroImage from '../../src/assets/areas-we-serve.webp';
 
@@ -75,6 +75,6 @@ const p = (path) => localePath(lang, path);
       <a href="tel:+38349111150" class="areas-growth-phone">☎ &nbsp; +383 49 111 150</a>
     </section>
 
-    <div class="areas-mobile-contact"><a href="tel:+38349111150">☎ &nbsp; {t('products_call_now')}</a><a href="https://wa.me/38349111150" target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={15} /> &nbsp; WhatsApp</a></div>
+    <div class="areas-mobile-contact"><a href="tel:+38349111150">☎ &nbsp; {t('products_call_now')}</a><a href={whatsappLink(t)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={15} /> &nbsp; WhatsApp</a></div>
   </div>
 </BaseLayout>
