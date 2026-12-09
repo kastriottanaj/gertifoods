@@ -615,6 +615,12 @@ const translations = {
     area_lp_cta_quote: 'Kërko ofertë', area_lp_cta_products: 'Shiko tortillat', area_lp_iso_body: 'Siguri ushqimore e certifikuar', area_lp_kitchen: 'Për kuzhinën tënde', area_lp_kitchen_body: 'Gati për përdorim, pa përgatitje brumi', area_lp_menu: 'Për menunë tënde', area_lp_menu_body: 'Tortilla për wrap dhe më shumë',
     area_lp_serve_title: 'Për gastronominë dhe tregtinë', area_lp_segment_bakeries: 'Furra', area_lp_segment_bakeries_body: 'Zgjero asortimentin e furrës tënde me tortilla, pa linjë prodhimi tënden.', area_lp_segment_catering: 'Gastronomi & katering', area_lp_segment_catering_body: 'Tortilla për wrap, burrito dhe ëmbëlsira, në kuzhinë dhe katering.', area_lp_segment_retail: 'Dyqane & supermarkete', area_lp_segment_retail_body: 'Tortilla në katër lloje për rishitje.', area_lp_segment_cta: 'Shiko gamën',
     area_lp_contact_title: 'Kërko furnizim për biznesin tënd', area_lp_contact_bar: 'Na kontakto',
+    // The section under the cards: the range, private label and the recipes.
+    // Only facts the tortilla, private-label and recipe pages already state.
+    area_lp_offer_title: 'Nga fabrika jonë te klientët e tu',
+    area_lp_offer_varieties: 'Katër lloje', area_lp_offer_varieties_body: 'Tortilla të thjeshta, me perime, me fruta dhe me kanellë. Zgjidh ato që të duhen nga [gama jonë e tortillave](/products/tortilla).',
+    area_lp_offer_brand: 'Me markën tënde', area_lp_offer_brand_body: 'Me [private label](/private-label), i paketojmë tortillat me emrin, logon dhe ngjyrat e tua. Ti zgjedh madhësinë dhe peshën, ne të ndihmojmë me dizajnin e paketimit.',
+    area_lp_offer_recipes: 'Ide për menunë tënde', area_lp_offer_recipes_body: 'Tortë e ëmbël, tortë e kripur, rolat, wrap me pulë dhe quesadilla: [recetat tona](/recetat) japin përbërësit, hapat dhe kohën për secilën.',
 
     // Furnizim — buyer-segment landing pages (/furnizim/<slug>, src/data/supply.js)
     supply_breadcrumb: 'Furnizim',
@@ -1693,6 +1699,10 @@ const translations = {
     area_lp_cta_quote: 'Request a quote', area_lp_cta_products: 'View tortillas', area_lp_iso_body: 'Certified food safety', area_lp_kitchen: 'For your kitchen', area_lp_kitchen_body: 'Ready to use, no dough to prepare', area_lp_menu: 'For your menu', area_lp_menu_body: 'Tortillas for wraps and more',
     area_lp_serve_title: 'For Hospitality and Retail', area_lp_segment_bakeries: 'Bakeries', area_lp_segment_bakeries_body: 'Widen your bakery range with tortillas, without a production line of your own.', area_lp_segment_catering: 'Hospitality & Catering', area_lp_segment_catering_body: 'Tortillas for wraps, burritos and desserts, in kitchens and catering.', area_lp_segment_retail: 'Retail', area_lp_segment_retail_body: 'Tortillas in four varieties for resale.', area_lp_segment_cta: 'View the range',
     area_lp_contact_title: 'Request delivery for your business', area_lp_contact_bar: 'Contact us',
+    area_lp_offer_title: 'From our factory to your customers',
+    area_lp_offer_varieties: 'Four varieties', area_lp_offer_varieties_body: 'Plain, vegetable, fruit and cinnamon. Choose the ones you need from [our tortilla range](/products/tortilla).',
+    area_lp_offer_brand: 'Under your own brand', area_lp_offer_brand_body: 'With [private label](/private-label), we pack the tortillas with your name, logo and colours. You choose the size and weight; we help with the pack design.',
+    area_lp_offer_recipes: 'Ideas for your menu', area_lp_offer_recipes_body: 'A sweet and a savoury tortilla cake, pinwheels, a chicken wrap and a quesadilla: [our recipes](/recetat) give the ingredients, steps and timings.',
 
     // Supply — buyer-segment landing pages (/furnizim/<slug>, src/data/supply.js)
     supply_breadcrumb: 'Supply',
@@ -2768,6 +2778,10 @@ const translations = {
     area_lp_cta_quote: 'Angebot anfragen', area_lp_cta_products: 'Tortillas ansehen', area_lp_iso_body: 'Zertifizierte Lebensmittelsicherheit', area_lp_kitchen: 'Für Ihre Küche', area_lp_kitchen_body: 'Gebrauchsfertig, ohne Teigzubereitung', area_lp_menu: 'Für Ihre Speisekarte', area_lp_menu_body: 'Tortillas für Wraps und mehr',
     area_lp_serve_title: 'Für Gastronomie und Handel', area_lp_segment_bakeries: 'Bäckereien', area_lp_segment_bakeries_body: 'Erweitern Sie Ihr Bäckereisortiment mit Tortillas, ohne eigene Produktionslinie.', area_lp_segment_catering: 'Gastronomie & Catering', area_lp_segment_catering_body: 'Tortillas für Wraps, Burritos und Desserts in Küche und Catering.', area_lp_segment_retail: 'Einzelhandel', area_lp_segment_retail_body: 'Tortillas in vier Sorten für den Weiterverkauf.', area_lp_segment_cta: 'Sortiment ansehen',
     area_lp_contact_title: 'Lieferung für Ihren Betrieb anfragen', area_lp_contact_bar: 'Kontakt',
+    area_lp_offer_title: 'Aus unserer Fabrik zu Ihren Kunden',
+    area_lp_offer_varieties: 'Vier Sorten', area_lp_offer_varieties_body: 'Klassisch, mit Gemüse, mit Früchten und mit Zimt. Wählen Sie aus [unserem Tortilla-Sortiment](/products/tortilla) die Sorten, die Sie brauchen.',
+    area_lp_offer_brand: 'Unter Ihrer eigenen Marke', area_lp_offer_brand_body: 'Mit [Private Label](/private-label) verpacken wir die Tortillas mit Ihrem Namen, Ihrem Logo und Ihren Farben. Größe und Gewicht bestimmen Sie, beim Verpackungsdesign helfen wir Ihnen.',
+    area_lp_offer_recipes: 'Ideen für Ihre Speisekarte', area_lp_offer_recipes_body: 'Süße und herzhafte Tortilla-Torte, Röllchen, Hähnchen-Wrap und Quesadilla: [unsere Rezepte](/recetat) zeigen Zutaten, Zubereitung und Zeiten.',
 
     // Lieferung — Landingpages je Kundensegment (/furnizim/<slug>, src/data/supply.js)
     supply_breadcrumb: 'Lieferung',

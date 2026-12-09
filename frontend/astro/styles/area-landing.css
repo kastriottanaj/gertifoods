@@ -17,7 +17,10 @@
    the like win over them. */
 .al :where(h1, h2, h3) { margin: 0; }
 .al :where(p) { margin: 0; }
-.al :where(a) { color: inherit; text-decoration: none; }
+/* Links inside copy (.text-link, from LinkedText) keep the site-wide red
+   underline from index.css: this reset ties with it on specificity and, loaded
+   later, would win and turn them into plain grey text. */
+.al :where(a:not(.text-link)) { color: inherit; text-decoration: none; }
 
 /* Buttons: pills, as in the mockup */
 .al-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 28px; border: 1.5px solid transparent; border-radius: 999px; font-family: inherit; font-size: 15.5px; font-weight: 700; line-height: 1; white-space: nowrap; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
@@ -103,6 +106,22 @@
 .al-card a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* --------------------------------------------------------------------------
+   Range, own brand, recipes: three points whose text links to those pages
+   (LinkedText, .text-link in index.css). Not in the mockup: added 2026-12-09
+   for the thin-content audit. A title like the cards', points laid out like
+   the strip's (icon beside the text).
+   -------------------------------------------------------------------------- */
+.al-offer { padding-top: 44px; }
+/* Balanced, as Home.css does with its headings: on phones the Albanian title
+   otherwise leaves "tu" alone on its second line. */
+.al-offer .al-title { text-wrap: balance; }
+.al-offer-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; max-width: 1010px; margin: 30px auto 0; }
+.al-offer-items article { display: flex; align-items: flex-start; gap: 16px; }
+.al-offer-items svg { width: 34px; height: 34px; flex: none; color: var(--red); }
+.al-offer-items h3 { font-size: 18px; font-weight: 800; line-height: 1.25; color: var(--ink); }
+.al-offer-items p { margin-top: 6px; font-size: 15px; line-height: 1.55; color: #444; }
+
+/* --------------------------------------------------------------------------
    Contact box
    -------------------------------------------------------------------------- */
 .al-contact { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; width: min(1060px, calc(100% - 48px)); margin-top: 40px; margin-bottom: 60px; padding: 22px 30px; border-left: 4px solid var(--red); border-radius: 10px; background: #fdf3f3; }
@@ -131,6 +150,7 @@
   .al-points article { justify-content: flex-start; padding: 4px 16px; }
   .al-points p { font-size: 13.5px; }
   .al-cards { gap: 20px; }
+  .al-offer-items { gap: 24px; }
   .al-contact { grid-template-columns: auto 1fr; }
   .al-contact-actions { grid-column: 2; }
 }
@@ -143,6 +163,8 @@
      rather than left alone on the left. */
   .al-cards { display: flex; flex-wrap: wrap; justify-content: center; }
   .al-card { flex: 0 1 calc(50% - 10px); }
+  /* One column, as the strip does from here down. */
+  .al-offer-items { grid-template-columns: 1fr; gap: 22px; max-width: 620px; }
 }
 
 /* --------------------------------------------------------------------------
@@ -174,6 +196,10 @@
   .al-segments { padding-top: 26px; }
   .al-title { font-size: 25px; }
   .al-cards { display: grid; grid-template-columns: 1fr; gap: 22px; margin-top: 24px; }
+
+  .al-offer { padding-top: 36px; }
+  .al-offer-items { margin-top: 24px; }
+  .al-offer-items svg { width: 30px; height: 30px; }
 
   .al-contact { grid-template-columns: 1fr; gap: 14px; width: calc(100% - 40px); margin-top: 32px; margin-bottom: 40px; padding: 22px 20px; }
   .al-contact-icon { display: none; }

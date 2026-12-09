@@ -10,10 +10,15 @@
 //     the menu.
 //   - three buyer cards (bakeries, hospitality & catering, retail), each
 //     linking to the tortilla page.
+//   - three short points with a link in their text: the four varieties
+//     (tortilla page), your own brand (private label), menu ideas (recipes).
+//     Added on 2026-12-09, outside the mockup and with Kastriot's OK, because
+//     his SEO audit flagged these pages as thin content. They only repeat
+//     what those pages already state.
+//   - a contact box (phone + quote), and on phones a fixed "Contact" bar.
 //
 // Tortillas only: Gerti Foods does not export byrek to these markets
 // (Kastriot, 2026-11-25), so nothing here offers it.
-//   - a contact box (phone + quote), and on phones a fixed "Contact" bar.
 //
 // "Request a quote" and the phone bar open the site's sample/offer modal, as
 // on the /furnizim pages, with the lead source `area_<slug>`.
@@ -29,6 +34,7 @@
 // dark shade the text needs — the shade would otherwise grey the white. See
 // area-landing.css.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import LinkedText from '../components/LinkedText.astro';
 import ModalHost from '../islands/ModalHost.jsx';
 import { islandMessages } from '../lib/islandMessages.js';
 import { useTranslations, localePath } from '../lib/i18n.js';
@@ -157,6 +163,24 @@ const schema = {
             </div>
           </article>
         ))}
+      </div>
+    </section>
+
+    <section class="al-wrap al-offer">
+      <h2 class="al-title">{k('offer_title')}</h2>
+      <div class="al-offer-items">
+        <article>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8l8.5 4.3-8.5 4.3-8.5-4.3z"/><path d="M3.5 12.1l8.5 4.3 8.5-4.3"/><path d="M3.5 16l8.5 4.3 8.5-4.3"/></g></svg>
+          <div><h3>{k('offer_varieties')}</h3><p><LinkedText text={k('offer_varieties_body')} lang={lang} /></p></div>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.9v5.5c0 .5.2 1 .6 1.4l8.3 8.3a1.9 1.9 0 002.7 0l5.1-5.1a1.9 1.9 0 000-2.7l-8.3-8.3a2 2 0 00-1.4-.6H4.9a1.4 1.4 0 00-1.4 1.5z"/><circle cx="8" cy="8" r="1.4"/></g></svg>
+          <div><h3>{k('offer_brand')}</h3><p><LinkedText text={k('offer_brand_body')} lang={lang} /></p></div>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.6C10 5.1 7 4.6 3.5 5.1v13.2c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5.1C17 4.6 14 5.1 12 6.6z"/><path d="M12 6.6v13.2"/></g></svg>
+          <div><h3>{k('offer_recipes')}</h3><p><LinkedText text={k('offer_recipes_body')} lang={lang} /></p></div>
+        </article>
       </div>
     </section>
 
