@@ -16,7 +16,7 @@ asgiref==3.13.0
 # use by base64 file uploads in MultiPartParser: DRF's default parsers include
 # it, so any public POST endpoint runs it on a multipart body. The others are
 # in the response cache and GDAL, which the site does not use.
-Django==5.2.19
+Django==5.2.20
 django-cors-headers==4.9.0
 # 3.18 for security fixes 3.16.1 lacked: request.data parsing could bypass
 # DATA_UPLOAD_MAX_MEMORY_SIZE and AdminRenderer could disclose data (3.17.2),
