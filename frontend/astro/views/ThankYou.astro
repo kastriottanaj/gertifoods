@@ -23,9 +23,9 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const p = (path) => localePath(lang, path);
 
-// Same greeting the floating WhatsApp button uses, so a visitor who taps
-// through from here opens the conversation the site already scripts for them.
-const whatsappHref = whatsappLink(t);
+// The thank-you greeting ("I just sent a request"), the same one the floating
+// button sends on this page, so the team can tie the chat to the new lead.
+const whatsappHref = whatsappLink(t, Astro.url.pathname);
 
 const STEPS = [1, 2, 3];
 ---

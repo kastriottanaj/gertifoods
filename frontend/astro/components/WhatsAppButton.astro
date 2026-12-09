@@ -8,7 +8,7 @@ import '../../src/components/WhatsAppButton.css';
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const href = whatsappLink(t);
+const href = whatsappLink(t, Astro.url.pathname);
 const label = t('whatsapp_label');
 ---
 

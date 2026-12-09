@@ -67,8 +67,55 @@ export function useTranslations(lang = DEFAULT_LANG) {
  */
 export const WHATSAPP_PHONE = '38349111150';
 
-export function whatsappLink(t) {
-  return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(t('whatsapp_greeting'))}`;
+// Pages whose WhatsApp buttons say what the visitor was looking at
+// (whatsapp_greeting_* in translations.js; Kastriot, 2026-12-09). Paths are
+// the unprefixed ones; every page not listed sends the general greeting.
+// Tortilla-only markets get tortilla greetings: byrek is sold only in Kosovo
+// and Albania.
+const WHATSAPP_GREETING_KEYS = {
+  '/products/pite-me-djathe': 'cheese_byrek',
+  '/products/pite-me-mish': 'meat_byrek',
+  '/products/pite-me-spinaq': 'spinach_byrek',
+  '/products/tortilla': 'tortilla',
+  '/recetat': 'tortilla',
+  '/private-label': 'private_label',
+  '/areas/kosovo': 'area_kosovo',
+  '/areas/albania': 'area_albania',
+  '/areas/hungary': 'area_hungary',
+  '/areas/croatia': 'area_croatia',
+  '/areas/slovakia': 'area_slovakia',
+  '/areas/germany': 'area_germany',
+  '/areas/france': 'area_france',
+  '/areas/uk': 'area_uk',
+  '/furnizim': 'supply',
+  '/furnizim/byrektore': 'supply_byrektore',
+  '/furnizim/furra-buke': 'supply_furra_buke',
+  '/furnizim/lokale-restorante': 'supply_lokale_restorante',
+  '/furnizim/markete': 'supply_markete',
+  '/furnizim/tirane': 'supply_tirane',
+  '/furnizim/prishtine': 'supply_prishtine',
+  '/furnizim/lakror': 'supply_lakror',
+};
+
+/** The translation key of the greeting for the page at `pathname`. */
+export function whatsappGreetingKey(pathname) {
+  const path = normalizePath(pathname);
+  // The thank-you slugs differ per language, so match them whole.
+  if (Object.values(THANK_YOU_PATHS).includes(path)) return 'whatsapp_greeting_thank_you';
+  const page = stripLocale(path);
+  // Every recipe is a tortilla recipe.
+  const suffix = WHATSAPP_GREETING_KEYS[page] ?? (page.startsWith('/recetat/') ? 'tortilla' : null);
+  return suffix ? `whatsapp_greeting_${suffix}` : 'whatsapp_greeting';
+}
+
+/**
+ * Pass the page's Astro.url.pathname to get that page's greeting; without it,
+ * the general one. The floating button and the in-page buttons of a page must
+ * pass the same path, so they send the same message.
+ */
+export function whatsappLink(t, pathname) {
+  const key = pathname ? whatsappGreetingKey(pathname) : 'whatsapp_greeting';
+  return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(t(key))}`;
 }
 
 /**
