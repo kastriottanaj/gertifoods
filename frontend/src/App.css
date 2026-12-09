@@ -515,6 +515,13 @@
 .products-bottom-cta {
   min-height: 108px;
   padding: 20px max(40px, calc((100% - 1060px) / 2));
+  /* This band ends the page (/products has no footer), so at the end of the
+     page the floating WhatsApp button (20-68px up) and the back-to-top button
+     above it (80-124px up, 22-66px from the right) sit in its bottom right
+     corner. Without this room they covered "Kërko një Takim" at every width
+     from 769 to 1536px (2026-12-09). */
+  padding-bottom: 80px;
+  padding-right: max(78px, calc((100% - 1060px) / 2));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -576,6 +583,8 @@
   .products-bottom-cta { display: none; }
   .products-mobile-contact { position: fixed; z-index: 120; left: 0; right: 0; bottom: 0; height: 64px; padding: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; background: #df1828; }
   .products-mobile-contact a { display: flex; align-items: center; justify-content: center; border: 1px solid #fff; border-radius: 7px; color: #fff; font-size: .78rem; font-weight: 700; }
+  /* The bar has its own WhatsApp button; the floating one would be a second. */
+  .products-landing-app .wa-btn { display: none; }
 }
 
 /* ========================================
@@ -1145,7 +1154,7 @@
   .hungary-page .kosovo-segment-grid p, .hungary-page .albania-learn { display: none; }
   .hungary-page .kosovo-segment-grid div { display: flex; align-items: center; justify-content: space-between; }
   .hungary-page .kosovo-segment-grid div::after { content: '⌄'; color: #df1828; }
-  .kosovo-landing-app .wa-btn, .albania-landing-app .wa-btn, .hungary-landing-app .wa-btn, .croatia-landing-app .wa-btn, .slovakia-landing-app .wa-btn, .germany-landing-app .wa-btn { display: none; }
+  .kosovo-landing-app .wa-btn, .albania-landing-app .wa-btn, .hungary-landing-app .wa-btn, .croatia-landing-app .wa-btn, .slovakia-landing-app .wa-btn, .germany-landing-app .wa-btn, .supply-landing-app .wa-btn { display: none; }
 }
 
 @media (max-width: 768px) {

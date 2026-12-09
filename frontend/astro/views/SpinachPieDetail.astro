@@ -56,6 +56,6 @@ const p = (path) => localePath(lang, path);
   </div></section>
 
   <section class="sp-cta"><span>◇</span><div><h2>{t('sp_cta_title')}</h2><p>{t('sp_cta_body')}</p></div><button type="button" data-open-modal="sample">{t('sp_quote')} <b>↗</b></button><a href="tel:+38349111150">⌕ &nbsp; +383 49 111 150</a></section>
-  <div class="sp-mobile-bar"><a href="tel:+38349111150">⌕ &nbsp; +383 49 111 150</a><a href="https://wa.me/38349111150" aria-label="WhatsApp"><WhatsAppIcon size={26} /></a></div>
+  <div class="sp-mobile-bar"><a href="tel:+38349111150">⌕ &nbsp; +383 49 111 150</a><a href="https://wa.me/38349111150" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><WhatsAppIcon size={26} /></a></div>
   <ModalHost client:load lang={lang} messages={islandMessages(lang)} sampleSource="spinach_pie_detail" closeOnSampleSuccess={true} />
 </div>
