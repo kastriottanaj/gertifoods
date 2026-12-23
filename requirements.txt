@@ -5,7 +5,7 @@
 #
 # Re-check with:
 #   python3 -c "import json,urllib.request as u; [print(n, [v['id'] for v in json.load(u.urlopen(u.Request('https://api.osv.dev/v1/query', json.dumps({'package':{'name':n,'ecosystem':'PyPI'},'version':x}).encode(), {'Content-Type':'application/json'}))).get('vulns',[])]) for n,x in (l.strip().split('==') for l in open('requirements.txt') if '==' in l)]"
-asgiref==3.13.0
+asgiref==3.14.0
 # Django 5.2 LTS, security-supported until April 2028. 4.2 LTS reached end of
 # extended support in April 2026 and carried six unpatched advisories; it also
 # never supported the Python 3.14 the server runs (4.2 covers 3.8-3.12), so
@@ -16,7 +16,7 @@ asgiref==3.13.0
 # use by base64 file uploads in MultiPartParser: DRF's default parsers include
 # it, so any public POST endpoint runs it on a multipart body. The others are
 # in the response cache and GDAL, which the site does not use.
-Django==5.2.19
+Django==5.2.20
 django-cors-headers==4.9.0
 # 3.18 for security fixes 3.16.1 lacked: request.data parsing could bypass
 # DATA_UPLOAD_MAX_MEMORY_SIZE and AdminRenderer could disclose data (3.17.2),
